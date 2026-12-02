@@ -1,146 +1,55 @@
 # nvim
 
-A practical Neovim configuration for Python, C/C++, and 42-school work. It is
-small enough to read in one sitting: two directories, one switch, and no layer
-of machinery deciding what is allowed to exist.
+A small Neovim 0.12+ config. One file per feature, plain tables, nothing generated.
+Neovim's own `vim.pack` fetches plugins and pins them in `nvim-pack-lock.json`.
 
-## Quick Start
+## Install
 
-```sh
-# 1. Install core editor (Neovim, plugins, runtime deps)
-./bin/install.sh
+    sh/install.sh          # Neovim 0.12+, core tools, plugins (asks first, no root)
+    sh/lang/c.sh           # C and C++  (clangd, 42 formatter, Norminette)
+    sh/lang/python.sh      # Python     (basedpyright, flake8, autopep8, docformatter, IPython, ptpython)
+    sh/lang/go.sh          # Go         (gopls, gofumpt)
+    sh/doctor.sh           # what is installed, what is missing
 
-# 2. Install language tooling (run only what you need)
-./bin/lang/python.sh    # basedpyright, flake8, autopep8, docformatter (+ optional debugpy, IPython)
-./bin/lang/c.sh         # clangd, codelldb, c_formatter_42, norminette
-./bin/lang/cpp.sh       # clangd, codelldb (shares C tooling)
-
-# 3. Verify everything works
-nvim --headless +ConfigHealth +qa
-```
+Every script takes `-n` (show the plan only) and `-y` (do not ask).
+Everything lands in `~/.local` (or `~/go/bin`); `sudo` is never used.
+Tools that need your package manager (git, a C compiler) are only checked.
 
 ## Layout
 
-```
-init.lua                 → leaders, then require('config')
-lua/config/              → shared behavior (not plugins)
-  ├── init.lua           → startup orchestration
-  ├── options.lua        → editor options
-  ├── autocmds.lua       → automatic behavior & filetype options
-  ├── diagnostics.lua    → diagnostic display configuration
-  ├── assistance.lua     → per-buffer assistance toggles
-  ├── learning.lua       → learning mode (disables all assistance)
-  ├── minimal.lua        → minimal mode (hides UI, keeps features)
-  ├── keymaps/           → all user-facing mappings
-  │   ├── init.lua       → registry & manual
-  │   ├── general.lua    → non-leader mappings
-  │   ├── leader-*.lua   → one file per <leader> prefix
-  │   └── buffer.lua     → buffer-local (LSP, gitsigns, REPL)
-  ├── lsp.lua            → LSP server config & attach logic
-  ├── lazy.lua           → lazy.nvim bootstrap
-  ├── langs.lua          → THE switch: enabled languages & tools
-  ├── health.lua         → health checks (derived from langs)
-  └── icons.lua          → semantic icons only
-lua/plugins/             → plugin specs (one file per feature area)
-  ├── ui.lua             → colorscheme, statusline, maximize, cmdline
-  ├── snacks.lua         → shared primitives (picker, terminal, git, notify)
-  ├── coding.lua         → Mason, Blink, conform, nvim-lint, fidget, illuminate
-  ├── editing.lua        → mini.nvim, treesitter, textobjects, comments, markdown, undotree
-  ├── navigation.lua     → Oil, Flash, todo-comments, grug-far
-  ├── git.lua            → gitsigns, diffview
-  ├── project.lua        → overseer, persistence
-  ├── terminal.lua       → terminal workflow & last-terminal
-  ├── ai.lua             → 99 (explicit AI)
-  ├── repl.lua           → Iron REPL
-  ├── debug.lua          → nvim-dap + adapters
-  └── school42.lua       → 42-header, norminette
-bin/
-  ├── install.sh         → core editor + plugin runtime deps
-  ├── mason_install.lua  → Mason package installer
-  └── lang/              → one installer per language
-tests/                   → regression tests
-docs/                    → documentation
-```
+    init.lua               table of contents
+    lua/config/            options, autocmds, keymaps, lsp, and the plugin loader
+    lua/plugins/           one file per feature; every file here is loaded
+    extra/                 optional plugins, not loaded; move one into lua/plugins/
+    sh/                    installers; sh/lang/ has one script per language
+    spell/                 your spelling dictionary
 
-## The One Switch: `lua/config/langs.lua`
+## Everyday edits
 
-This is the **only** configuration switch in the entire setup. Each profile declares
-a language's LSP server, formatters, linters, debugger, and REPL chain. Everything
-else derives from it:
+| To...                    | Do this                                                         |
+|--------------------------|-----------------------------------------------------------------|
+| add a plugin             | create `lua/plugins/<name>.lua` (copy any file there) and restart |
+| remove a plugin          | delete its file, then `:lua vim.pack.del({ 'name' })`           |
+| update plugins           | `:lua vim.pack.update()`, review, confirm; commit the lockfile  |
+| add a language server    | add an entry to `lua/config/lsp.lua`                            |
+| add a formatter / linter | `lua/plugins/format.lua` / `lua/plugins/lint.lua`               |
+| add a language installer | copy `sh/lang/go.sh`, add its tools to `sh/tools.sh`            |
+| add a leader group name  | the `clues` list in `lua/plugins/mini.lua`                      |
 
-| Consumer | Reads from profile |
-|----------|-------------------|
-| `config/lsp.lua` | `profile.lsp` — starts server if binary exists |
-| `plugins/coding.lua` | `profile.formatters`, `profile.linters` |
-| `plugins/debug.lua` | `profile.debugger` |
-| `plugins/repl.lua` | `profile.repl` |
-| `plugins/school42.lua` | `profile.norm` |
-| `config/keymaps/` | whether features exist at all |
-| `config/health.lua` | all of the above — reports what's missing |
-| `bin/lang/<name>.sh` | same tools, installed explicitly |
+Plugins never update by themselves, so nothing changes until you ask.
 
-**To change what's enabled:** edit `M.enabled` in `langs.lua`.
-**To try a language for one session without editing:**
+## Keys
 
-```sh
-nvim --cmd "lua vim.g.enough_languages={python=false,c=false,cpp=false}"
-```
+`<Space>` is the leader; pause after it for the list. Groups: `a` whole buffer,
+`b` buffers, `c` code, `f` find, `g` git, `p` python (uv), `q` problems, `t` toggles, `w` windows,
+`x` terminal, `4` 42 school, `u` undo. `<leader>ta` switches diagnostics and
+completion off and on together. Neovim's own LSP keys still work (`grn`, `gra`,
+`grr`, `K`, `gO`).
 
-**Adding a language = 2 edits:**
-1. Profile in `langs.lua` + line in `M.enabled`
-2. Script in `bin/lang/<name>.sh`
+## Rules this config follows
 
-## Editor Modes
-
-| Mode | Key | Command | What it does |
-|------|-----|---------|--------------|
-| **Minimal** | `<leader>mm` / `<leader>mt` | `:ModeMinimal` / `:ModeToggle` | Hides statusline, numbers, signs, folds, colorcolumn, whitespace — keeps all features |
-| **Normal** | `<leader>mn` | `:ModeNormal` | Restores exact previous interface |
-| **Learning** | `<leader>ml` / `<leader>tm` | `:ModeLearnToggle` | Disables diagnostics, LSP, completion, format-on-save, inlay hints — keeps syntax — restores exact prior state |
-
-## Key Groups
-
-```
-<leader>a   whole buffer          <leader>q   problems & lists
-<leader>b   buffers               <leader>r   REPL
-<leader>c   code                  <leader>t   toggles & learning
-<leader>d   debug                 <leader>u   undo tree
-<leader>f   find & files          <leader>w   windows
-<leader>g   git                   <leader>x   terminal
-<leader>i   AI (99)               <leader>4   42-school
-<leader>m   editor modes          s / S     Flash jump / select
-<leader>p   projects & sessions   ys/ds/cs  surround add/delete/replace
-```
-
-**Discover keys:** `<leader>?` or `:KeymapManual` (searchable picker)
-**Hint next keys:** Pause after `<leader>` (Mini Clue)
-
-## Performance
-
-- **Startup:** ~30ms (measured with `nvim --headless +qa`)
-- **Eager plugins (correctness requires it):** blink.cmp, nvim-treesitter, snacks.nvim, slimline.nvim, mason.nvim
-- **Lazy/`VeryLazy` everything else**
-- **Blink Rust matcher:** Prebuilt from tagged releases; Cargo compile only as fallback
-- **No update checks, no config-change notifications**
-- **Netrw & gzip disabled** (Oil replaces netrw)
-
-Profile with `:Lazy profile` — optimize from measurement, not folklore.
-
-## Icons
-
-Assumes a Nerd Font. The config owns only semantic icons (diagnostics, state, window
-titles, TODO markers, debugger signs). File/LSP-kind glyphs come from `mini.icons`.
-Snacks and Mini Clue use their defaults — no custom decoration layer.
-
-## Documentation
-
-| File | Purpose |
-|------|---------|
-| `docs/ARCHITECTURE.md` | Architecture principles, module structure, invariants |
-| `docs/MANUAL.md` | Complete user manual |
-| `docs/EXTENDING.md` | How to add languages, plugins, tools |
-| `docs/PERFORMANCE.md` | Profiling, optimization guide |
-| `docs/KEYMAPS.md` | Complete keymap reference |
-| `docs/TOOLCHAINS.md` | Installer details |
-
-Run `:ConfigManual` inside Neovim to open `docs/MANUAL.md`.
+- A file does one thing; a plugin's keys live in its own file.
+- Prefer what Neovim ships (commenting, LSP defaults, the undo tree) to a plugin.
+- External tools do the work (rg, fd, formatters, linters); Neovim only calls them.
+- A missing tool means that feature is off, never an error on every keystroke.
+- Format with `stylua .` (settings in `.stylua.toml`).

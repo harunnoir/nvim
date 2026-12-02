@@ -1,15 +1,8 @@
---[[
-Git: hunk-level work in the buffer, and a full view of history on demand.
-]]
+-- Git in the buffer: signs in the gutter and hunk actions. Lazygit is in picker.lua.
 return {
-    -- Signs and hunk actions in the gutter. `on_attach` installs the hunk
-    -- keymaps into this buffer only, via `config/keymaps.lua`.
-    {
-        'lewis6991/gitsigns.nvim',
-        event = { 'BufReadPre', 'BufNewFile' },
-        opts = {
-            -- Bars rather than single characters: the hunk line is what carries
-            -- the meaning, and one column is cheaper to read than two symbols.
+    'lewis6991/gitsigns.nvim',
+    config = function()
+        require('gitsigns').setup({
             signs = {
                 add = { text = '┃' },
                 change = { text = '┃' },
@@ -18,16 +11,31 @@ return {
                 changedelete = { text = '~' },
                 untracked = { text = '┆' },
             },
-            on_attach = function(bufnr)
-                require('config.keymaps').gitsigns(bufnr)
+            on_attach = function(buf)
+                local gs = require('gitsigns')
+                local function map(modes, lhs, rhs, desc)
+                    vim.keymap.set(modes, lhs, rhs, { buffer = buf, silent = true, desc = desc })
+                end
+                map('n', ']h', function()
+                    if vim.wo.diff then
+                        vim.cmd.normal({ args = { ']c' }, bang = true })
+                    else
+                        gs.nav_hunk('next')
+                    end
+                end, 'Next hunk')
+                map('n', '[h', function()
+                    if vim.wo.diff then
+                        vim.cmd.normal({ args = { '[c' }, bang = true })
+                    else
+                        gs.nav_hunk('prev')
+                    end
+                end, 'Previous hunk')
+                map('n', '<leader>gh', gs.preview_hunk, 'Preview hunk')
+                -- stage_hunk toggles: run it on a staged hunk to unstage it.
+                map({ 'n', 'x' }, '<leader>ga', gs.stage_hunk, 'Stage or unstage hunk')
+                map({ 'n', 'x' }, '<leader>gr', gs.reset_hunk, 'Reset hunk')
+                map('n', '<leader>gB', gs.blame_line, 'Blame line')
             end,
-        },
-    },
-
-    -- Side-by-side diffs and per-file history. On `cmd` because it is a place
-    -- you go to look, not a thing that follows you around.
-    {
-        'sindrets/diffview.nvim',
-        cmd = { 'DiffviewOpen', 'DiffviewFileHistory', 'DiffviewClose', 'DiffviewToggleFiles' },
-    },
+        })
+    end,
 }
