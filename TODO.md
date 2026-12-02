@@ -24,5 +24,6 @@
 ## Python dev
 - [ ] Add showing Linter, formatter and all of related in the statusline
 - [ ] Formatting errors etc and linting shouldn't interupt while programming, find a way to show em better.
-- Add trouble.nvim
+- [ ] Add trouble.nvim
+- [ ] 
 

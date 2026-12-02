@@ -6,6 +6,7 @@ local function map(modes, lhs, rhs, desc, extra)
     vim.keymap.set(modes, lhs, rhs, vim.tbl_extend('force', { silent = true, desc = desc }, extra or {}))
 end
 
+
 map({ 'n', 'x' }, '<Space>', '<Nop>', 'Leader')
 map('n', '<Esc>', '<cmd>nohlsearch<cr>', 'Clear search highlight')
 map({ 'n', 'i', 'x' }, '<C-s>', '<cmd>write<cr>', 'Write file')
@@ -65,6 +66,11 @@ map('n', '<leader>ta', function()
     vim.diagnostic.enable(on)
     vim.notify('Diagnostics and completion ' .. (on and 'on' or 'off'))
 end, 'Toggle diagnostics and completion')
+
+vim.keymap.set('n', '<leader>tw', function()
+    vim.opt.list = not vim.opt.list:get()
+    vim.notify('whitespace: ' .. (vim.opt.list:get() and 'on' or 'off'))
+end, { desc = 'Toggle whitespace characters' })
 
 -- Neovim's built-in undo tree.
 map('n', '<leader>uu', function()

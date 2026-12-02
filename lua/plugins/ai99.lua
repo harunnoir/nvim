@@ -6,6 +6,8 @@ end
 
 return {
     { src = 'ThePrimeagen/99' },
+    -- required by 99 when completion.source = 'blink'
+    { src = 'saghen/blink.compat', version = vim.version.range('2.*') },
 
     config = function()
         local _99 = require('99')
