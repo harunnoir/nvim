@@ -19,3 +19,10 @@
   - [ ] Add `after/queries/` only when custom Tree-sitter queries are needed.
   - [ ] Keep plugin specifications and general configuration under `lua/`.
   - [ ] Document the purpose and conventions of `after/` in README.md.
+
+
+## Python dev
+- [ ] Add showing Linter, formatter and all of related in the statusline
+- [ ] Formatting errors etc and linting shouldn't interupt while programming, find a way to show em better.
+- Add trouble.nvim
+

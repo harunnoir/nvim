@@ -4,6 +4,10 @@
       "rev": "213eed395eebe317700800daf26f476a8c94989c",
       "src": "https://github.com/Diogo-ss/42-header.nvim"
     },
+    "99": {
+      "rev": "c17422457027c913c76c75a921fca1e623d2678e",
+      "src": "https://github.com/ThePrimeagen/99"
+    },
     "Comment.nvim": {
       "rev": "e30b7f2008e52442154b66f7c519bfd2f1e32acb",
       "src": "https://github.com/numToStr/Comment.nvim"
@@ -36,10 +40,6 @@
     "friendly-snippets": {
       "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
       "src": "https://github.com/rafamadriz/friendly-snippets"
-    },
-    "fyler.nvim": {
-      "rev": "87f817cba80970bea5f75c6af119b8ecd748d4f2",
-      "src": "https://github.com/FylerOrg/fyler.nvim"
     },
     "gitsigns.nvim": {
       "rev": "166c03131e6a3528f692dd89f37668d991f17baa",
