@@ -5,6 +5,7 @@ return {
     'sainnhe/everforest',
     'harunnoir/limei.nvim',
     config = function()
+        -- Themes configs
         vim.g.everforest_background = 'medium'
 
         vim.g.gruvbox_material_background = 'medium'
@@ -16,6 +17,8 @@ return {
         vim.g.gruvbox_material_diagnostic_text_highlight = 1
         vim.g.gruvbox_material_diagnostic_virtual_text = 'colored'
         vim.g.gruvbox_material_better_performance = 1
-        vim.cmd.colorscheme('gruvbox-material')
+
+        -- Set tup a theme
+        vim.cmd.colorscheme('limei')
     end,
 }
