@@ -1,4 +1,3 @@
-
 -- Custom highlight overrides.
 --
 -- Keep all personal highlight customizations here.

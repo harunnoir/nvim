@@ -20,6 +20,9 @@ end
 core = (core and core ~= '') and core or nil
 lang = (lang and lang ~= '') and lang or core
 
+-- Other files use this to find libraries the installers put there (see lua/plugins/fugit2.lua).
+vim.g.tools_core = core or (home .. '/.local')
+
 -- Last in the list is first on PATH, so the chosen folders win over the defaults.
 if core and core ~= home .. '/.local' then
     table.insert(dirs, core .. '/bin')
@@ -91,7 +94,7 @@ opt.splitkeep = 'screen'
 
 -- Show invisible characters.
 opt.list = true
-opt.listchars = { space = '·', eol = '⤶', tab = '⇢ ', nbsp = '␣', extends = '…'} -- ↲ ⤶ ↵ ↴ → » ⇢ ⇥
+opt.listchars = { space = '·', eol = '⤶', tab = '⇢ ', nbsp = '␣', extends = '…' } -- ↲ ⤶ ↵ ↴ → » ⇢ ⇥
 --[[ opt.listchars = {
   space    = '·',
   tab      = '→ ',
@@ -110,7 +113,6 @@ opt.fillchars = {
     foldclose = '›',
     foldsep = ' ',
 }
-
 
 -- Folds are managed by nvim-ufo, using Tree-sitter and indentation.
 opt.foldcolumn = '1'

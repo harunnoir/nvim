@@ -17,16 +17,13 @@ local function pydoc(topic, vertical)
     })
 
     if vim.v.shell_error ~= 0 or output == '' then
-        vim.notify('No documentation found for: ' .. topic,
-            vim.log.levels.WARN)
+        vim.notify('No documentation found for: ' .. topic, vim.log.levels.WARN)
         return
     end
 
     local buf = vim.api.nvim_create_buf(false, true)
 
-    vim.api.nvim_buf_set_lines(
-        buf, 0, -1, false, vim.split(output, "\n")
-    )
+    vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(output, '\n'))
 
     vim.bo[buf].filetype = 'man'
     vim.bo[buf].modifiable = false
@@ -40,8 +37,7 @@ local function pydoc(topic, vertical)
 
     vim.api.nvim_win_set_buf(0, buf)
 
-    vim.keymap.set('n', 'q', '<cmd>close<CR>',
-        { buffer = buf, silent = true })
+    vim.keymap.set('n', 'q', '<cmd>close<CR>', { buffer = buf, silent = true })
 
     vim.keymap.set('n', 'K', function()
         pydoc(vim.fn.expand('<cword>'))

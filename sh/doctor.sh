@@ -42,6 +42,7 @@ say 'C and C++   (sh/lang/c.sh)'
 check clangd clangd optional 'run sh/lang/c.sh'
 check c_formatter_42 c_formatter_42 optional 'run sh/lang/c.sh'
 check clang-format clang-format optional 'run sh/lang/c.sh'
+check 'g++ (C++23)' g++-latest optional 'run sh/lang/c.sh and answer yes to the GCC question'
 check norminette norminette optional 'run sh/lang/c.sh'
 
 say 'Python      (sh/lang/python.sh)'
@@ -72,5 +73,30 @@ say 'JavaScript and TypeScript   (sh/lang/js.sh)'
 check node node optional 'run sh/lang/js.sh'
 check ts-server typescript-language-server optional 'run sh/lang/js.sh'
 check biome biome optional 'run sh/lang/js.sh'
+
+say 'Shell       (sh/lang/shell.sh)'
+check shellcheck shellcheck optional 'run sh/lang/shell.sh'
+check shfmt shfmt optional 'run sh/lang/shell.sh'
+check bash-ls bash-language-server optional 'run sh/lang/shell.sh'
+
+say 'Solidity    (sh/lang/solidity.sh)'
+check forge forge optional 'run sh/lang/solidity.sh'
+check solidity-ls nomicfoundation-solidity-language-server optional 'run sh/lang/solidity.sh'
+check slither slither optional 'run sh/lang/solidity.sh'
+check solc-select solc-select optional 'run sh/lang/solidity.sh'
+
+say 'Security    (sh/lang/security.sh)'
+check semgrep semgrep optional 'run sh/lang/security.sh'
+check bandit bandit optional 'run sh/lang/security.sh'
+
+say 'AI          (sh/lang/ai.sh)'
+check opencode opencode optional 'run sh/lang/ai.sh, then :AiLogin in Neovim'
+
+say 'Git UI      (fugit2 plugin, installed by sh/install.sh)'
+if ls "$CORE_SHARE"/libgit2/lib/libgit2.so* >/dev/null 2>&1; then
+    printf '  ok       %-16s %s\n' libgit2 "$CORE_SHARE/libgit2/lib"
+else
+    printf '  missing  %-16s %s\n' libgit2 'run sh/install.sh (it offers libgit2)'
+fi
 
 exit "$FAILED"

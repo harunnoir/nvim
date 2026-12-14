@@ -24,8 +24,13 @@ return {
                 javascriptreact = { 'biome' },
                 typescript = { 'biome' },
                 typescriptreact = { 'biome' },
+                solidity = { 'forge_fmt' },
+                sh = { 'shfmt' },
+                bash = { 'shfmt' },
             },
             formatters = {
+                -- shfmt defaults to tabs; match after/ftplugin/sh.lua (four spaces).
+                shfmt = { prepend_args = { '-i', '4' } },
                 autopep8 = { prepend_args = { '--max-line-length', '79' } },
                 c_formatter_42 = { command = 'c_formatter_42', args = {}, stdin = true },
                 -- The trailing `-` makes docformatter read stdin; without it

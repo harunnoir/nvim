@@ -42,7 +42,6 @@ local function zen_mode()
         vim.opt.colorcolumn = ''
 
         vim.notify('Zen mode enabled 🧘', vim.log.levels.INFO)
-
     else
         -- Restore original options
         for option, value in pairs(saved_options) do

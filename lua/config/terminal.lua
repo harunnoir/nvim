@@ -72,7 +72,8 @@ function M.setup()
 
     -- Return to the tab that was active before opening the terminal tab.
     local function leave_tab()
-        if terminal_tab
+        if
+            terminal_tab
             and api.nvim_tabpage_is_valid(terminal_tab)
             and api.nvim_get_current_tabpage() == terminal_tab
             and return_tab
@@ -88,16 +89,12 @@ function M.setup()
             return terminal, false
         end
 
-        local win = vim.tbl_deep_extend(
-            'force',
-            {
-                style = 'terminal',
-                wo = {
-                    winbar = '',
-                },
+        local win = vim.tbl_deep_extend('force', {
+            style = 'terminal',
+            wo = {
+                winbar = '',
             },
-            layouts[name]
-        )
+        }, layouts[name])
 
         local created
         terminal, created = Snacks.terminal.get(nil, {

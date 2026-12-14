@@ -14,13 +14,11 @@ ROOT=$(cd "$HERE/.." && pwd)
 STATE=${XDG_STATE_HOME:-$HOME/.local/state}/nvim
 HOME_FILE=$STATE/tools-home
 
-# The suggestion: /goinfre on a 42 machine (the home session is small there), else ~/.local.
+# The suggestion: the usual per-user place on Linux (bin in ~/.local/bin, data in
+# ~/.local/share). Type another folder at the prompt to move it, for example onto a
+# bigger disk.
 default_home() {
-    if [ -d "/goinfre/${USER:-nobody}" ]; then
-        printf '/goinfre/%s/nvim-tools\n' "$USER"
-    else
-        printf '%s/.local\n' "$HOME"
-    fi
+    printf '%s/.local\n' "$HOME"
 }
 
 # use_home CORE LANGUAGE -- derive every path from the two folders.
@@ -126,8 +124,8 @@ confirm_home() {
     [ "$DRY_RUN" = 1 ] && return 0
     if [ "$ASSUME_YES" != 1 ]; then
         [ -t 0 ] || return 0 # nothing will be installed, so nothing to remember
-        say 'Where should tools go? If your home is small, give paths on a bigger disk.'
-        say '  Enter keeps the suggestion.'
+        say 'Where should tools go? Enter keeps the suggestion, or type a full path.'
+        [ -d "/goinfre/${USER:-nobody}" ] && say "  (On a 42 machine, /goinfre/$USER/nvim-tools keeps your home small.)"
         ask_folder 'Neovim and its helpers' "$TOOLS_HOME"
         core=$FOLDER
         ask_folder 'Language tools (servers, formatters, compilers)' "$core"
@@ -171,21 +169,41 @@ fetch() {
 
 # release_url OWNER/REPO REGEX -- the first asset of the latest release matching REGEX.
 # Asset names carry version numbers, so they are matched, never spelled out.
+# GitHub's API allows only 60 anonymous requests an hour per address, and a school network
+# shares one address, so the API is the last resort: the release web page has no such limit.
+# Set GITHUB_TOKEN to use the API with a much higher limit.
 release_url() {
-    fetch "https://api.github.com/repos/$1/releases/latest" |
-        grep -o '"browser_download_url": *"[^"]*"' |
-        sed 's/.*"\(https[^"]*\)"$/\1/' |
-        grep -E "$2" | head -n 1
+    url=''
+    if [ -z "${GITHUB_TOKEN:-}" ] && has curl; then
+        tag=$(curl -fsSIL -o /dev/null -w '%{url_effective}' "https://github.com/$1/releases/latest" 2>/dev/null |
+            sed -n 's#.*/releases/tag/##p')
+        if [ -n "$tag" ]; then
+            url=$(fetch "https://github.com/$1/releases/expanded_assets/$tag" 2>/dev/null |
+                grep -o 'href="[^"]*/releases/download/[^"]*"' | sed 's/^href="//; s/"$//; s#^/#https://github.com/#' |
+                grep -E "$2" | head -n 1)
+        fi
+    fi
+    if [ -z "$url" ]; then
+        if [ -n "${GITHUB_TOKEN:-}" ] && has curl; then
+            page=$(curl -fsSL -H "Authorization: Bearer $GITHUB_TOKEN" "https://api.github.com/repos/$1/releases/latest")
+        else
+            page=$(fetch "https://api.github.com/repos/$1/releases/latest")
+        fi
+        url=$(printf '%s\n' "$page" | grep -o '"browser_download_url": *"[^"]*"' |
+            sed 's/.*"\(https[^"]*\)"$/\1/' | grep -E "$2" | head -n 1)
+    fi
+    printf '%s\n' "$url"
 }
 
 # install_from OWNER/REPO REGEX BINARY -- put one binary from a release into BIN.
 install_from() {
     url=$(release_url "$1" "$2")
-    [ -n "$url" ] || { warn "no asset matching '$2' in $1 (or GitHub's rate limit was hit)"; return 1; }
+    [ -n "$url" ] || { warn "no asset matching '$2' in $1 (GitHub may be rate-limiting this network; set GITHUB_TOKEN to raise the limit)"; return 1; }
     tmp=$(mktemp -d) || return 1
     fetch "$url" "$tmp/download" || { rm -rf "$tmp"; return 1; }
     case $url in
         *.tar.gz) tar -xzf "$tmp/download" -C "$tmp" ;;
+        *.tar.xz) tar -xJf "$tmp/download" -C "$tmp" ;;
         *.gz) gzip -dc "$tmp/download" >"$tmp/$3" ;;
         *.zip) unzip -q "$tmp/download" -d "$tmp" ;;
         *) cp "$tmp/download" "$tmp/$3" ;; # a bare executable, like Biome's
@@ -193,6 +211,28 @@ install_from() {
     found=$(find "$tmp" -type f -name "$3" | head -n 1)
     [ -n "$found" ] || { warn "$3 not found inside $url"; rm -rf "$tmp"; return 1; }
     mkdir -p "$BIN" && cp "$found" "$BIN/$3" && chmod +x "$BIN/$3"
+    rm -rf "$tmp"
+}
+
+# install_many OWNER/REPO REGEX BINARY... -- like install_from, for a release that holds several
+# binaries (Foundry ships forge, cast, anvil and chisel together).
+install_many() {
+    url=$(release_url "$1" "$2")
+    [ -n "$url" ] || { warn "no asset matching '$2' in $1 (GitHub may be rate-limiting this network; set GITHUB_TOKEN to raise the limit)"; return 1; }
+    repo=$1; shift 2
+    tmp=$(mktemp -d) || return 1
+    fetch "$url" "$tmp/download" || { rm -rf "$tmp"; return 1; }
+    case $url in
+        *.tar.gz) tar -xzf "$tmp/download" -C "$tmp" ;;
+        *.tar.xz) tar -xJf "$tmp/download" -C "$tmp" ;;
+        *.zip) unzip -q "$tmp/download" -d "$tmp" ;;
+        *) warn "unexpected archive type: $url"; rm -rf "$tmp"; return 1 ;;
+    esac
+    mkdir -p "$BIN"
+    for name in "$@"; do
+        found=$(find "$tmp" -type f -name "$name" | head -n 1)
+        if [ -n "$found" ]; then cp "$found" "$BIN/$name" && chmod +x "$BIN/$name"; else warn "$name not found in $repo's release"; fi
+    done
     rm -rf "$tmp"
 }
 

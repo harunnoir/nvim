@@ -1,5 +1,8 @@
 -- Run code: <leader>rr runs the visual selection, or the whole buffer when
 -- nothing is selected. The language comes from the filetype.
+-- C++ uses the current GCC from sh/lang/c.sh (C++23) when it is installed.
+local cxx = vim.fn.executable('g++-latest') == 1 and 'g++-latest -std=c++23' or 'c++'
+
 local runners = {
     python = { ext = 'py', cmd = 'python3 {f}' },
     lua = { ext = 'lua', cmd = 'nvim -l {f}' },
@@ -11,7 +14,7 @@ local runners = {
     -- Node 22.18+ runs TypeScript directly by stripping the types (no enums).
     typescript = { ext = 'ts', cmd = 'node {f}' },
     c = { ext = 'c', cmd = 'cc -Wall -Wextra -Werror {f} -o {f}.out && {f}.out' },
-    cpp = { ext = 'cpp', cmd = 'c++ -Wall -Wextra -Werror {f} -o {f}.out && {f}.out' },
+    cpp = { ext = 'cpp', cmd = cxx .. ' -Wall -Wextra -Werror {f} -o {f}.out && {f}.out' },
 }
 
 local function run_code()
@@ -42,9 +45,4 @@ local function run_code()
     vim.cmd.startinsert()
 end
 
-vim.keymap.set(
-    { 'n', 'x' },
-    '<leader>r',
-    run_code,
-    { desc = 'Run selection or buffer' }
-)
+vim.keymap.set({ 'n', 'x' }, '<leader>r', run_code, { desc = 'Run selection or buffer' })

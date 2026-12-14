@@ -54,6 +54,10 @@
       "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
+    "fugit2.nvim": {
+      "rev": "7783d338436a60c337a624e22753a50e37df3fa6",
+      "src": "https://github.com/SuperBo/fugit2.nvim"
+    },
     "gitsigns.nvim": {
       "rev": "166c03131e6a3528f692dd89f37668d991f17baa",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
@@ -68,7 +72,8 @@
     },
     "limei.nvim": {
       "rev": "ff378448e4f668a5969b30e5dc3f8c866309cd47",
-      "src": "https://github.com/harunnoir/limei.nvim"
+      "src": "https://github.com/harunnoir/limei.nvim",
+      "version": "'stable/v1.3'"
     },
     "melange-nvim": {
       "rev": "ce42f6b629beeaa00591ba73a77d3eeac4cf28ce",

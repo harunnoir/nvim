@@ -1,27 +1,12 @@
-# syntax/ — regex-based highlighting for a file type
+# syntax/ — regex highlighting for a filetype
 
-Empty on purpose: treesitter highlights every language in this config, and
-Neovim ships the classic syntax files for the rest. Add `syntax/<filetype>.vim`
-for a format nothing highlights, such as your own log or notes format.
-Neovim ignores this README.
+`syntax/<filetype>.vim` colors a filetype that has no treesitter parser. Link to
+standard groups (`Title`, `Comment`, `Todo`...) so it works in every colorscheme.
 
-Example, `syntax/mylog.vim` (pair it with `vim.filetype.add` in `ftdetect/`):
+Example in this folder: `notes.vim` for the `notes` filetype.
+- `# Heading` lines are titles, `[ ]` and `[x]` are checkboxes, `@tag` and URLs are colored.
 
-```vim
-if exists('b:current_syntax')
-    finish
-endif
+Try it: `nvim todo.notes` and type a few lines like `# Plan`, `[ ] buy milk`, `TODO @home`.
+`:Inspect` on a word shows which highlight group it got.
 
-syntax match MyLogError /\<ERROR\>.*/
-syntax match MyLogWarn  /\<WARN\>.*/
-syntax match MyLogTime  /^\d\d:\d\d:\d\d/
-
-highlight default link MyLogError ErrorMsg
-highlight default link MyLogWarn  WarningMsg
-highlight default link MyLogTime  Comment
-
-let b:current_syntax = 'mylog'
-```
-
-Linking to existing groups (as above) keeps it readable in every colorscheme.
-`:Inspect` shows which group is under the cursor.
+For a language that has a treesitter parser, use `queries/` instead.

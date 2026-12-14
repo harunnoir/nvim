@@ -1,18 +1,12 @@
-# ftdetect/ — teach Neovim which filetype a file is
+# ftdetect/ — teach Neovim a new file type
 
-Nothing lives here yet, because Neovim already recognises every file type this
-config uses. Add a file when it guesses wrong or does not know a name.
-Neovim reads `*.lua` and `*.vim` files here at startup and ignores this README.
+Each file here maps file names to a filetype. Neovim runs them at startup.
 
-Example, `ftdetect/justfile.lua`: treat files named `justfile` as the `just` filetype.
+Examples in this folder:
+- `notes.lua`: any `*.notes` file becomes filetype `notes`.
+- `solidity.lua`: `*.sol` files become `solidity` (used by the Solidity language server).
 
-```lua
-vim.filetype.add({
-    filename = { justfile = 'just' },
-    extension = { env = 'sh' },          -- *.env files behave like shell
-    pattern = { ['.*/%.github/workflows/.*%.ya?ml'] = 'yaml' },
-})
-```
+Try it: `nvim todo.notes`, then `:set filetype?` prints `filetype=notes`. The same
+filetype then loads `syntax/notes.vim`, `indent/notes.vim` and `after/ftplugin/notes.lua`.
 
-Check the result with `:set filetype?` in the file. The filetype then selects
-`after/ftplugin/<filetype>.lua` (indent and columns) and the server in `lsp/`.
+To add your own, copy `notes.lua` and change the extension and the filetype name.

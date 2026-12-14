@@ -1,15 +1,15 @@
 -- Keymaps that belong to no plugin. A plugin's own keys live in its file under
 -- lua/plugins/. Groups: a all-buffer, b buffers, c code, f find, g git,
--- p python (uv), q problems, r run, t toggles, w windows, x terminal, 4 42
--- school, 9 AI (99), u undo.
+-- p python (uv), q problems, r run, s save, t toggles, w windows, x terminal,
+-- 4 42 school, 9 AI (99), u undo.
 local function map(modes, lhs, rhs, desc, extra)
     vim.keymap.set(modes, lhs, rhs, vim.tbl_extend('force', { silent = true, desc = desc }, extra or {}))
 end
 
-
 map({ 'n', 'x' }, '<Space>', '<Nop>', 'Leader')
 map('n', '<Esc>', '<cmd>nohlsearch<cr>', 'Clear search highlight')
 map({ 'n', 'i', 'x' }, '<C-s>', '<cmd>write<cr>', 'Write file')
+map('n', '<leader>s', '<cmd>write<cr>', 'Save file')
 map('n', '<BS>', '<C-^>', 'Alternate buffer')
 map({ 'n', 'x' }, 'j', "v:count == 0 ? 'gj' : 'j'", 'Down by screen line', { expr = true })
 map({ 'n', 'x' }, 'k', "v:count == 0 ? 'gk' : 'k'", 'Up by screen line', { expr = true })

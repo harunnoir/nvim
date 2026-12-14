@@ -1,0 +1,44 @@
+*config.txt*    Notes for this Neovim configuration
+
+                                                                  *config*
+Contents ~
+
+  Layout ..................................... |config-layout|
+  Tools folders .............................. |config-tools|
+  Keys ....................................... |config-keys|
+  Adding things .............................. |config-add|
+
+==============================================================================
+LAYOUT                                                         *config-layout*
+
+  lua/plugins/   one file per feature; every file in it is loaded
+  lsp/           one file per language server
+  after/ftplugin per-filetype settings (indent width, columns)
+  ftdetect/      file types (notes.lua, solidity.lua)
+  syntax/ indent/ colors/ queries/    examples for the "notes" file type,
+                 the `paper` colorscheme and a Lua folding query
+
+==============================================================================
+TOOLS FOLDERS                                                    *config-tools*
+
+  The installers in sh/ put tools in two folders: Neovim's helpers, and
+  language tools. `sh/home.sh` shows or changes them. Neovim reads the same
+  choice, so it finds the tools without any PATH setup.
+
+==============================================================================
+KEYS                                                              *config-keys*
+
+  <leader>cf    format the buffer        <leader>s     save
+  <leader>r     run selection or buffer  <leader>9s    99: search the project
+  <leader>gf    Fugit2 git UI            gs (visual)   surround the selection
+
+  `<leader>fk` lists every key; KEYS.md in the config folder has them by group.
+
+==============================================================================
+ADDING THINGS                                                      *config-add*
+
+  A plugin       a new file in lua/plugins/ with `{ src = 'owner/repo' }`
+  A server       a new file in lsp/ (copy lsp/gopls.lua)
+  A file type    ftdetect/<name>.lua with vim.filetype.add({ ... })
+
+ vim:tw=78:ts=8:ft=help:norl:

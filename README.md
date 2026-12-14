@@ -14,13 +14,18 @@ The first install asks where tools should go (see "Where tools go" below); Enter
 
 ## Install
 
-    sh/install.sh          # Neovim 0.12+, core tools, plugins (asks first, no root)
-    sh/lang/c.sh           # C and C++  (clangd, 42 formatter, clang-format, Norminette)
+    sh/install.sh          # Neovim, core tools, libgit2, plugins; then offers the languages (asks first, no root)
+    sh/lang/all.sh         # every language below, one question each: y yes, n no, a yes to the rest, s skip the rest
+    sh/lang/c.sh           # C and C++  (clangd, 42 formatter, clang-format, Norminette; asks about a C++23 GCC)
     sh/lang/python.sh      # Python     (basedpyright, flake8, autopep8, docformatter, IPython, ptpython)
     sh/lang/go.sh          # Go         (Go, gopls, gofumpt)
     sh/lang/rust.sh        # Rust       (rustup, rust-analyzer, clippy, rustfmt)
     sh/lang/js.sh          # JS and TS  (Node.js, typescript-language-server, Biome)
     sh/lang/lua.sh         # Lua        (StyLua, for this config itself)
+    sh/lang/shell.sh       # Shell      (bash-language-server, shellcheck, shfmt)
+    sh/lang/solidity.sh    # Solidity   (Foundry: forge, cast, anvil; Solidity language server)
+    sh/lang/security.sh    # Security   (Slither, solc-select, Semgrep, Bandit)
+    sh/lang/ai.sh          # AI         (opencode, the tool behind 99)
     sh/check.sh            # does the config load cleanly, is it formatted (also runs in CI)
     sh/doctor.sh           # what is installed, what is missing
     sh/home.sh             # where the tools go (change the folders here)
@@ -28,20 +33,23 @@ The first install asks where tools should go (see "Where tools go" below); Enter
 Every script takes `-n` (show the plan only) and `-y` (do not ask). `sudo` is never used.
 Tools that need your package manager (git, a C compiler) are only checked.
 
+Downloads read GitHub's release pages, not its API, so the shared school network cannot hit the API
+rate limit. If a download still fails with a 403, set `GITHUB_TOKEN=<a token>` for that run.
+
 ## Where tools go
 
 Two folders, so a small home session can use a big disk. The first install shows a default for
 each and waits; Enter keeps it, or type another full path (`~` works):
 
-    Neovim and its helpers [/goinfre/you/nvim-tools]:
-    Language tools (servers, formatters, compilers) [/goinfre/you/nvim-tools]:
+    Neovim and its helpers [/home/you/.local]:
+    Language tools (servers, formatters, compilers) [/home/you/.local]:
 
 - **Neovim and its helpers**: Neovim, ripgrep, fd, lazygit, tree-sitter, uv (`sh/install.sh`).
 - **Language tools**: everything in `sh/lang/` (clangd, Go, Rust, Node, the formatters, linters).
   The second answer defaults to the first, so Enter twice keeps one folder.
 
-The default is `/goinfre/$USER/nvim-tools` when that exists (a 42 machine), otherwise `~/.local`.
-Your answers are remembered in `~/.local/state/nvim/tools-home`, and Neovim reads the same file,
+The default is `~/.local`, the usual per-user place on Linux (`~/.local/bin`, `~/.local/share`).
+On a 42 machine, type `/goinfre/<you>/nvim-tools` to keep your home small. Your answers are remembered in `~/.local/state/nvim/tools-home`, and Neovim reads the same file,
 so it puts both folders on its `PATH` and finds the language tools even if your shell never
 exported them. For your shell, `sh/install.sh` prints the `export PATH=...` line to add.
 
@@ -58,8 +66,8 @@ are small and Neovim manages them itself.
 
 ## Layout
 
-Every directory Neovim reads is here. Six are empty on purpose, and each has a
-README with an example for the day you need it.
+Every directory Neovim reads is here. Six hold a small working example, and each has a
+README that says what the folder is for.
 
     init.lua               table of contents
     lua/config/            options, autocmds, keymaps, lsp setup, and the plugin loader
@@ -70,12 +78,12 @@ README with an example for the day you need it.
     spell/                 your spelling dictionary
     extra/                 optional plugins, not loaded; move one into lua/plugins/
     sh/                    installers; sh/lang/ has one script per language
-    ftdetect/              (empty) teach Neovim a new file type
-    indent/                (empty) indent rules for a language
-    syntax/                (empty) regex highlighting for a file type with no parser
-    colors/                (empty) your own colorscheme
-    queries/               (empty) treesitter query overrides
-    doc/                   (empty) help pages for `:help`
+    ftdetect/              teach Neovim a new file type (example: *.notes)
+    indent/                indent rules for a filetype (example: notes)
+    syntax/                regex highlighting for a filetype with no parser (example: notes)
+    colors/                your own colorscheme (example: `:colorscheme paper`)
+    queries/               treesitter query overrides (example: Lua folds)
+    doc/                   your own `:help` pages (example: `:help config`)
     KEYS.md                every key, by group, and the file that defines it
 
 Naming rule: a file is named for the job it does (`files.lua`, `format.lua`, `ai.lua`), not for the
@@ -133,7 +141,7 @@ Then add a `check` line to `sh/doctor.sh`, a row to the language table below, an
 | Formatter does nothing | `:ConformInfo` shows which formatter ran and why not |
 | A plugin fails to load at startup | the red message names the file in `lua/plugins/`; for a half-cloned plugin delete its folder in `~/.local/share/nvim/site/pack/core/opt/` and restart |
 | Colors or icons look wrong | the terminal font must be a Nerd Font |
-| Command line behaves oddly after an update | `lua/plugins/cmdline.lua` uses Neovim's private `vim._core.ui2`; disable that file first |
+| Messages or `:` look odd after an update | the command line is Neovim's classic one; `extra/cmdline.lua` (floating command line) is off because it uses the private `vim._core.ui2` |
 | A key does nothing | `:verbose map <key>` says who owns it |
 
 ## What each language gets
@@ -141,20 +149,52 @@ Then add a `check` line to `sh/doctor.sh`, a row to the language table below, an
 | Language   | Server (lsp/)              | Format (`<leader>cf`)      | Lint                     | Run (`<leader>r`)          |
 |------------|----------------------------|----------------------------|--------------------------|----------------------------|
 | C          | clangd                     | c_formatter_42             | clang-tidy, Norminette   | cc                         |
-| C++        | clangd                     | clang-format (tabs, 4)     | clang-tidy               | c++                        |
+| C++        | clangd                     | clang-format (tabs, 4)     | clang-tidy               | g++-latest -std=c++23, else c++ |
 | Python     | basedpyright               | autopep8, docformatter     | flake8, mypy             | python3                    |
 | Go         | gopls                      | gofumpt                    | gopls                    | go run                     |
 | Rust       | rust-analyzer              | rustfmt (via the server)   | clippy (via the server)  | rustc                      |
 | JS / TS    | typescript-language-server | Biome                      | Biome                    | node (TS needs Node 22.18+)|
+| Shell      | bash-language-server       | shfmt                      | shellcheck               | sh                         |
+| Solidity   | Nomic Foundation server    | forge fmt                  | Slither (run by hand)    | not run from the editor    |
+
+### C++23
+
+The system compiler on a 42 machine is old (GCC 12) and cannot be updated without root. `sh/lang/c.sh`
+asks whether to install a current GCC into your language folder (about 1 GB, through micromamba);
+it never installs it unless you say yes (`CXX23=1 sh/lang/c.sh -y` says yes for you). It adds two
+commands, `g++-latest` and `gcc-latest`, and leaves the system compiler alone. Programs built
+with them find their own newer libstdc++ through an rpath the commands add.
+
+- `<leader>r` on a C++ buffer then compiles with `g++-latest -std=c++23`.
+- In your own projects, compile with `g++-latest -std=c++23` (in a Makefile: `CXX = g++-latest`), and put
+  this in the project's `.clangd` so the editor agrees (Neovim already lets clangd query that compiler):
+
+        CompileFlags:
+          Compiler: g++-latest
+          Add: [-std=c++23]
+
+- 42 modules (`cpp00` to `cpp09`) must stay on `-std=c++98`: keep `-std=c++98` in their `.clangd`.
 
 A tool that is not installed just switches its part off; `sh/doctor.sh` lists what is missing.
 A project's own `.clang-format` or `biome.json` always overrides the defaults here.
+
+## Git UI, AI and surround
+
+- **fugit2** (`<leader>gf` opens it, `<leader>gG` the graph) needs `libgit2`. `sh/install.sh` installs
+  it into your core folder through micromamba, no root, and the config points the plugin at that copy.
+  GPG signing support (GPGme) is not installed; nothing here needs it unless you sign commits with GPG.
+- **99** (`<leader>9`): `sh/lang/ai.sh` installs `opencode`, then `:AiLogin` signs in (pick GitHub Copilot).
+  The first `<leader>9s` asks which model to use; `:AiModel` changes it later. `s` search, `v` (visual)
+  rewrites the selection, `o` open, `x` stop, `l` logs. 99 writes into `tmp/`, which is ignored globally.
+- **Surround** (mini.surround): `ysiw"` wraps a word, `yss)` the line, `ds"` deletes the quotes,
+  `cs"'` changes them. In visual mode use `gs"`. `ys` is not mapped in visual mode on purpose: it used
+  to make every visual `y` (yank) wait for a second key.
 
 ## Keys
 
 `<Space>` is the leader; pause after it for the list. Groups: `a` whole buffer,
 `b` buffers, `c` code, `f` find, `g` git, `p` python (uv), `q` problems, `r` run (selection or
-buffer), `t` toggles, `w` windows, `x` terminal, `4` 42 school, `9` AI (99), `u` undo. `<leader>ta` switches diagnostics and
+buffer), `s` save (`<C-s>` saves too, in any mode), `t` toggles, `w` windows, `x` terminal, `4` 42 school, `9` AI (99), `u` undo. `<leader>ta` switches diagnostics and
 completion off and on together; `<leader>ti` shows inferred types inline. Every key is listed in `KEYS.md`. Neovim's own LSP keys still work (`grn`, `gra`,
 `grr`, `K`, `gO`).
 

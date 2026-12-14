@@ -90,6 +90,13 @@ if not added then
     report('vim.pack: ' .. tostring(add_error))
 end
 
+-- Add installed plugins to the runtime path before running their configs.
+for _, spec in ipairs(specs) do
+    if spec.name then
+        vim.cmd.packadd(spec.name)
+    end
+end
+
 for _, cfg in ipairs(configs) do
     local ok, err = pcall(cfg.run)
     if not ok then

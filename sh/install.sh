@@ -9,7 +9,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 SUMMARY='Install Neovim 0.12+, the config and its core tools into your tools folder.'
 parse_flags "$@"
 
-say '1/4  System requirements (I only check these: they need your package manager)'
+say '1/5  System requirements (I only check these: they need your package manager)'
 lacking=''
 for cmd in git tar gzip; do has "$cmd" || lacking="$lacking $cmd"; done
 has curl || has wget || lacking="$lacking curl"
@@ -22,8 +22,8 @@ else
     say '  all present'
 fi
 
-say '2/4  Tools'
-choose "$(missing nvim rg fd tree_sitter lazygit)"
+say '2/5  Tools'
+choose "$(missing nvim rg fd tree_sitter lazygit libgit2)"
 install_chosen
 if ! nvim_ok; then
     warn 'Neovim 0.12 or newer is not installed.'
@@ -33,7 +33,7 @@ if ! nvim_ok; then
 fi
 
 CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}/nvim
-say "3/4  Config location ($CONFIG)"
+say "3/5  Config location ($CONFIG)"
 here=$(cd "$ROOT" && pwd -P)
 there=$(cd "$CONFIG" 2>/dev/null && pwd -P)
 if [ "$here" = "$there" ]; then
@@ -49,7 +49,7 @@ else
     say '  skipped; plugins need the config at that path'
 fi
 
-say '4/4  Plugins (Neovim fetches them itself and pins them in nvim-pack-lock.json)'
+say '4/5  Plugins (Neovim fetches them itself and pins them in nvim-pack-lock.json)'
 there=$(cd "$CONFIG" 2>/dev/null && pwd -P)
 if [ "$DRY_RUN" = 1 ]; then
     say '  would run: nvim --headless +qa'
@@ -60,7 +60,16 @@ elif ask '  Fetch the plugins now?'; then
         die 'some plugins failed (see the messages above). Fix them, then run this again.'
 fi
 
+say '5/5  Programming languages (each one asks first: yes, no, all or none)'
+if [ "$DRY_RUN" = 1 ]; then
+    say '  would run: sh/lang/all.sh'
+elif [ "$ASSUME_YES" = 1 ]; then
+    say '  skipped with -y (some are large); run sh/lang/all.sh -y to install every language'
+elif ask '  Set up programming languages now?'; then
+    sh "$HERE/lang/all.sh" || warn 'language setup stopped early; run sh/lang/all.sh again'
+fi
+
 if [ "$LANG_HOME" = "$TOOLS_HOME" ]; then dirs=$CORE_BIN; else dirs=$LANG_BIN:$CORE_BIN; fi
 say "Neovim finds its tools by itself. For your shell, add this to ~/.bashrc:"
 say "  export PATH=\"$dirs:\$PATH\""
-say 'Done. Next: sh/doctor.sh to check, then sh/lang/c.sh, python.sh, go.sh, rust.sh or js.sh for languages.'
+say 'Done. sh/doctor.sh shows what is installed; sh/lang/all.sh sets up more languages later.'

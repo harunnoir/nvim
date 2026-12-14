@@ -1,22 +1,12 @@
-# queries/ — change how treesitter highlights, folds or selects a language
+# queries/ — treesitter query overrides
 
-Empty on purpose: the parsers installed by `sh/lang/*.sh` bring good queries.
-Add `queries/<language>/<kind>.scm` to extend or override one. Kinds:
-`highlights`, `injections`, `folds`, `indents`, `locals`, and `textobjects`
-(used by the `af`/`if`/`ac` keys). Neovim ignores this README.
+`queries/<language>/<kind>.scm` extends or replaces what a treesitter parser does.
+Kinds: `highlights`, `folds`, `indents`, `injections`, `textobjects`.
 
-Start the file with `;; extends` to add to the built-in queries; without it the
-file replaces them.
+Example in this folder: `queries/lua/folds.scm`. Its first line `;; extends` adds to
+the default queries instead of replacing them, and it folds `if` and `for` blocks in Lua.
 
-Example, `queries/python/highlights.scm`: color a `self` parameter like a keyword
-(illustrative; check the node names with `:InspectTree` on a Python file).
+Try it: open a Lua file, put the cursor on an `if` and press `za`.
+`:InspectTree` shows the node names to use in a query.
 
-```scheme
-;; extends
-
-((identifier) @variable.builtin
-  (#eq? @variable.builtin "self"))
-```
-
-Debug loop: open a file, `:InspectTree` to see nodes, `:EditQuery` to try a query
-live, then save the working one here.
+If a query has a typo, `:checkhealth vim.treesitter` points at it.

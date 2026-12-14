@@ -1,22 +1,14 @@
-# indent/ — how a language auto-indents when you press Enter or `=`
+# indent/ — indent rules for a filetype
 
-Empty on purpose: the built-in rules, plus treesitter, indent every language
-in this config. Add `indent/<filetype>.lua` only when a language indents wrongly
-and the fix is more than a width (widths go in `after/ftplugin/<filetype>.lua`).
-Neovim loads `indent/<filetype>.lua` or `.vim` when a buffer gets that filetype
-and ignores this README.
+Neovim loads `indent/<filetype>.vim` for you, and it decides how far a new line
+is indented (`o`, `O`, Enter in insert mode, and the `=` operator).
 
-Example, `indent/zig.lua`: indent like C.
+Example in this folder: `notes.vim` for the `notes` filetype.
+- A heading (`# ...`) goes to column 0.
+- Any other line keeps the previous line's indent, and goes one level deeper after a
+  line that ends with `:`.
 
-```lua
-if vim.b.did_indent then
-    return
-end
-vim.b.did_indent = true
+Try it: `nvim todo.notes`, type `Shopping list:` then Enter, and the cursor is indented.
+Reindent a whole file with `gg=G`.
 
-vim.bo.cindent = true
-vim.bo.cinoptions = 'l1,:0,(0,W4'
-vim.b.undo_indent = 'setlocal cindent< cinoptions<'
-```
-
-Test with `gg=G` on a messy file and check `:set indentexpr? cindent?`.
+Most languages already ship indent rules, so you only add a file here for your own filetypes.

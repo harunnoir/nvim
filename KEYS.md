@@ -54,6 +54,8 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 | `<leader>gd` | n | Open the diff view | `lua/plugins/diffview.lua` |
 | `<leader>gD` | n | History of this file | `lua/plugins/diffview.lua` |
 | `<leader>gv` | n | Close the diff view | `lua/plugins/diffview.lua` |
+| `<leader>gf` | n | Fugit2 git UI | `lua/plugins/fugit2.lua` |
+| `<leader>gG` | n | Fugit2 graph | `lua/plugins/fugit2.lua` |
 | `<leader>gh` | n | Preview hunk | `lua/plugins/git.lua` |
 | `<leader>ga` | n/x | Stage or unstage hunk | `lua/plugins/git.lua` |
 | `<leader>gr` | n/x | Reset hunk | `lua/plugins/git.lua` |
@@ -149,21 +151,26 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 
 | Key | Mode | Does | Defined in |
 |---|---|---|---|
-| `<leader>9s` | n | 99: search | `lua/plugins/ai.lua` |
-| `<leader>9v` | v | 99: visual replace | `lua/plugins/ai.lua` |
+| `<leader>9s` | n | 99: search the project | `lua/plugins/ai.lua` |
+| `<leader>9v` | x | 99: replace the selection | `lua/plugins/ai.lua` |
+| `<leader>9o` | n | 99: reopen a past result | `lua/plugins/ai.lua` |
+| `<leader>9m` | n | 99: choose the model | `lua/plugins/ai.lua` |
+| `<leader>9a` | n | 99: log in to a provider | `lua/plugins/ai.lua` |
 | `<leader>9x` | n | 99: stop requests | `lua/plugins/ai.lua` |
-| `<leader>9l` | n | 99: logs | `lua/plugins/ai.lua` |
+| `<leader>9l` | n | 99: view logs | `lua/plugins/ai.lua` |
 
 ## Everything else
 
 | Key | Mode | Does | Defined in |
 |---|---|---|---|
+| `<CR>` | n | Toggle checkbox | `after/ftplugin/notes.lua` |
 | `q` | n |  | `after/plugin/pydoc.lua` |
 | `K` | n |  | `after/plugin/pydoc.lua` |
 | `q` | n | Close window | `lua/config/autocmds.lua` |
 | `<Space>` | n/x | Leader | `lua/config/keymaps.lua` |
 | `<Esc>` | n | Clear search highlight | `lua/config/keymaps.lua` |
 | `<C-s>` | n/i/x | Write file | `lua/config/keymaps.lua` |
+| `<leader>s` | n | Save file | `lua/config/keymaps.lua` |
 | `<BS>` | n | Alternate buffer | `lua/config/keymaps.lua` |
 | `j` | n/x | Down by screen line | `lua/config/keymaps.lua` |
 | `k` | n/x | Up by screen line | `lua/config/keymaps.lua` |
@@ -188,6 +195,7 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 | `]h` | n | Next hunk | `lua/plugins/git.lua` |
 | `[h` | n | Previous hunk | `lua/plugins/git.lua` |
 | `yss` | n | Surround the line | `lua/plugins/mini.lua` |
+| `gs` | x | Surround selection | `lua/plugins/mini.lua` |
 | `<C-h>` | n | Focus left | `lua/plugins/tmux.lua` |
 | `<C-j>` | n | Focus down | `lua/plugins/tmux.lua` |
 | `<C-k>` | n | Focus up | `lua/plugins/tmux.lua` |

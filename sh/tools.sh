@@ -35,6 +35,18 @@ describe() {
         ipython) echo 'IPython, a better Python shell (via uv)' ;;
         ptpython) echo 'ptpython, a Python shell with completion (via uv)' ;;
         clang_format) echo 'clang-format, C++ formatter (via uv)' ;;
+        opencode) echo 'opencode, the AI command-line tool that 99.nvim runs (release binary)' ;;
+        shellcheck) echo 'ShellCheck, finds bugs in shell scripts (release binary)' ;;
+        shfmt) echo 'shfmt, shell script formatter (release binary)' ;;
+        bash_language_server) echo 'bash-language-server, shell completion and diagnostics (via npm)' ;;
+        foundry) echo 'Foundry: forge, cast, anvil, chisel for Solidity (release binaries)' ;;
+        solidity_language_server) echo 'Solidity language server from Nomic Foundation (via npm)' ;;
+        slither) echo 'Slither, static analysis for Solidity smart contracts (via uv)' ;;
+        solc_select) echo 'solc-select, installs and switches Solidity compiler versions (via uv)' ;;
+        semgrep) echo 'Semgrep, pattern-based code scanner for security bugs in many languages (via uv)' ;;
+        bandit) echo 'Bandit, security linter for Python (via uv)' ;;
+        libgit2) echo "libgit2, the library the fugit2 plugin needs, from conda-forge via micromamba into $SHARE/libgit2 (no root)" ;;
+        gcc_latest) echo "A current GCC with the full C++23 library, from conda-forge via micromamba, into $SHARE/gcc (about 1 GB); commands g++-latest and gcc-latest" ;;
         stylua) echo 'StyLua, the Lua formatter (release binary)' ;;
         go) echo "Go, the official release into $SHARE/go" ;;
         gopls) echo 'gopls, Go language server (go install)' ;;
@@ -51,9 +63,16 @@ describe() {
 installed() {
     case $1 in
         nvim) nvim_ok ;;
+        node) has node && has npm && node -e 'process.exit(+process.versions.node.split(".")[0] >= 18 ? 0 : 1)' 2>/dev/null ;;
         tree_sitter) has tree-sitter ;;
         basedpyright) has basedpyright-langserver ;;
         clang_format) has clang-format ;;
+        gcc_latest) has g++-latest ;;
+        bash_language_server) has bash-language-server ;;
+        foundry) has forge ;;
+        solidity_language_server) has nomicfoundation-solidity-language-server ;;
+        solc_select) has solc-select ;;
+        libgit2) ls "$CORE_SHARE"/libgit2/lib/libgit2.so* >/dev/null 2>&1 ;;
         rust) has rustc && has cargo && has rust-analyzer ;;
         typescript_language_server) has typescript-language-server ;;
         parser_*) [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/parser/${1#parser_}.so" ] ;; # Neovim's own data dir, not the tools folder
@@ -72,7 +91,7 @@ missing() {
 # (everything installed by sh/lang/). Neovim's parsers are built by Neovim itself.
 dest_for() {
     case $1 in
-        nvim | rg | fd | lazygit | tree_sitter | uv | parser_*) echo core ;;
+        nvim | rg | fd | lazygit | tree_sitter | uv | libgit2 | opencode | parser_*) echo core ;;
         *) echo lang ;;
     esac
 }
@@ -140,6 +159,48 @@ install_uv() {
 
 # --- Language tools ----------------------------------------------------------
 
+# micromamba_env DIR PACKAGE... -- a conda-forge environment in DIR, without root. micromamba
+# is one binary, used here only to build the environment and then thrown away with its cache.
+micromamba_env() {
+    [ "$OS" = linux ] || { warn 'this is only offered on Linux'; return 1; }
+    if [ "$CPU" = arm64 ]; then plat=linux-aarch64; else plat=linux-64; fi
+    has bzip2 || { warn 'bzip2 is needed to unpack micromamba'; return 1; }
+    env_dir=$1
+    shift
+    tmp=$(mktemp -d) || return 1
+    fetch "https://micro.mamba.pm/api/micromamba/$plat/latest" "$tmp/mm.tar.bz2" &&
+        tar -xjf "$tmp/mm.tar.bz2" -C "$tmp" bin/micromamba || { rm -rf "$tmp"; warn 'could not get micromamba'; return 1; }
+    rm -rf "${env_dir:?}"
+    MAMBA_ROOT_PREFIX=$SHARE/mamba "$tmp/bin/micromamba" create -y -q -p "$env_dir" \
+        -c conda-forge --override-channels "$@" || { rm -rf "$tmp"; warn 'micromamba could not create the environment'; return 1; }
+    rm -rf "$tmp" "${SHARE:?}/mamba" # the download cache; the environment keeps what it needs
+}
+
+# A current GCC without root, for C++23. It gets its own names, g++-latest and gcc-latest, so
+# the system compiler is never replaced. The wrappers add an rpath: programs built with the
+# new compiler need its newer libstdc++ at run time, not the system's old one.
+install_gcc_latest() {
+    env_dir=$SHARE/gcc
+    micromamba_env "$env_dir" gxx || return 1
+    cxx=$(ls "$env_dir"/bin/*g++ 2>/dev/null | head -n 1)
+    gcc=$(ls "$env_dir"/bin/*gcc 2>/dev/null | head -n 1)
+    [ -n "$cxx" ] || { warn "no g++ found in $env_dir/bin"; return 1; }
+    mkdir -p "$BIN"
+    for pair in "g++-latest:$cxx" "gcc-latest:$gcc"; do
+        real=${pair#*:}
+        [ -n "$real" ] || continue
+        printf '#!/bin/sh\nexec "%s" -Wl,-rpath,"%s/lib" "$@"\n' "$real" "$env_dir" >"$BIN/${pair%%:*}"
+        chmod +x "$BIN/${pair%%:*}"
+    done
+    has g++-latest && g++-latest --version | head -n 1
+}
+
+# libgit2 for the fugit2 plugin (core folder). Neovim loads it by path; see lua/plugins/fugit2.lua.
+install_libgit2() {
+    micromamba_env "$SHARE/libgit2" libgit2 || return 1
+    ls "$SHARE"/libgit2/lib/libgit2.so* >/dev/null 2>&1 || { warn "libgit2.so not found in $SHARE/libgit2/lib"; return 1; }
+}
+
 install_clangd() {
     has unzip || { warn 'unzip is needed to unpack clangd'; return 1; }
     if [ "$OS" = linux ]; then
@@ -182,6 +243,59 @@ install_go() {
     install_tree "https://go.dev/dl/$version.$name-$arch.tar.gz" go bin/go || return 1
     ln -sf "$SHARE/go/bin/gofmt" "$BIN/gofmt"
 }
+
+# opencode: the command-line AI tool 99.nvim drives. Its own install script writes to ~/.opencode
+# and edits your shell profile, so the release binary is fetched here instead.
+install_opencode() {
+    case $OS-$CPU in
+        linux-x86_64) asset=linux-x64 ;;
+        linux-arm64) asset=linux-arm64 ;;
+        macos-x86_64) asset=darwin-x64 ;;
+        macos-arm64) asset=darwin-arm64 ;;
+    esac
+    # Old x86 CPUs without AVX2 need the "baseline" build.
+    if [ "$asset" = linux-x64 ] && ! grep -qw avx2 /proc/cpuinfo 2>/dev/null; then asset=linux-x64-baseline; fi
+    install_from anomalyco/opencode "opencode-$asset\\.(tar\\.gz|zip)\$" opencode || return 1
+    # 99 writes a ./tmp folder in every project it runs in; keep that out of git everywhere.
+    ignore=${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore
+    mkdir -p "$(dirname "$ignore")"
+    grep -qx 'tmp/' "$ignore" 2>/dev/null || printf 'tmp/\n' >>"$ignore"
+    say '  Next, in Neovim: :AiLogin (connect GitHub Copilot or another provider), then <leader>9s'
+}
+
+# Shell scripts: ShellCheck and shfmt are single release binaries.
+install_shellcheck() {
+    if [ "$CPU" = arm64 ]; then arch=aarch64; else arch=x86_64; fi
+    [ "$OS" = linux ] || { warn 'ShellCheck is only fetched for Linux here; use your package manager'; return 1; }
+    install_from koalaman/shellcheck "\\.linux\\.$arch\\.tar\\.xz\$" shellcheck
+}
+
+install_shfmt() {
+    if [ "$OS" = linux ]; then name=linux; else name=darwin; fi
+    if [ "$CPU" = arm64 ]; then arch=arm64; else arch=amd64; fi
+    install_from mvdan/sh "shfmt_v[0-9.]+_${name}_${arch}\$" shfmt
+}
+
+# npm tools go under the tools folder, so their commands land in its bin/.
+npm_tool() {
+    has npm || { warn 'Node.js is required first'; return 1; }
+    npm install -g --prefix "${BIN%/bin}" "$1" && has "$2"
+}
+install_bash_language_server() { npm_tool bash-language-server bash-language-server; }
+install_solidity_language_server() { npm_tool @nomicfoundation/solidity-language-server nomicfoundation-solidity-language-server; }
+
+# Foundry: forge (build/test), cast (talk to chains), anvil (local chain), chisel (REPL).
+install_foundry() {
+    if [ "$OS" = linux ]; then name=linux; else name=darwin; fi
+    if [ "$CPU" = arm64 ]; then arch=arm64; else arch=amd64; fi
+    install_many foundry-rs/foundry "foundry_v[0-9.]+_${name}_${arch}\\.tar\\.gz\$" forge cast anvil chisel
+    has forge
+}
+
+install_slither() { uv_tool slither slither-analyzer; }
+install_solc_select() { uv_tool solc-select solc-select; }
+install_semgrep() { uv_tool semgrep semgrep; }
+install_bandit() { uv_tool bandit bandit; }
 
 # Rust through rustup, with the pieces an editor needs. rustup's own installer
 # is used as-is; --no-modify-path keeps it away from your shell profile.
