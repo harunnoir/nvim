@@ -26,3 +26,4 @@
 - [ ] Let installation install zk for taking notes
 - [ ] Build a better way of installing tools, like python goes to a dir and you choose where it goes for others, since i might want to use python later but have no ability of internet, so i'll need to have tools in my session instead of goinfre.
 - [ ] Known how to select a block of code (treesitter)
+- [ ] Add harpoon plugin

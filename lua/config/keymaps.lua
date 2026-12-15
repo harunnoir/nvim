@@ -87,3 +87,36 @@ end, 'Undo tree')
 
 -- Toggle fold of current line
 map('n', '<Tab>', 'za', 'Toggle fold')
+
+-- Harpoon
+local harpoon = require("harpoon")
+
+vim.keymap.set("n", "<leader>ha", function()
+    harpoon:list():add()
+end, { desc = "Harpoon: Add file" })
+
+vim.keymap.set("n", "<leader>he", function()
+    harpoon.ui:toggle_quick_menu(harpoon:list())
+end, { desc = "Harpoon: Open menu" })
+
+vim.keymap.set("n", "<leader>hr", function()
+    harpoon:list():remove()
+end, { desc = "Harpoon: Remove file" })
+
+vim.keymap.set("n", "<leader>hc", function()
+    harpoon:list():clear()
+end, { desc = "Harpoon: Clear list" })
+
+for i = 1, 4 do
+    vim.keymap.set("n", "<leader>h" .. i, function()
+        harpoon:list():select(i)
+    end, { desc = "Harpoon: Go to file " .. i })
+end
+
+vim.keymap.set("n", "<leader>hn", function()
+    harpoon:list():next()
+end, { desc = "Harpoon: Next file" })
+
+vim.keymap.set("n", "<leader>hp", function()
+    harpoon:list():prev()
+end, { desc = "Harpoon: Previous file" })
