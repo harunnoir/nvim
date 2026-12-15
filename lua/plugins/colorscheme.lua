@@ -4,6 +4,9 @@
 return {
     'sainnhe/gruvbox-material',
     'sainnhe/everforest',
+    'slugbyte/lackluster.nvim',
+    'farout.nvim/farout.nvim',
+    'xero/miasma.nvim',
     { src = 'harunnoir/limei.nvim', version = 'stable/v1.3' },
     config = function()
         vim.g.everforest_background = 'medium'
@@ -17,6 +20,64 @@ return {
         vim.g.gruvbox_material_diagnostic_text_highlight = 1
         vim.g.gruvbox_material_diagnostic_virtual_text = 'colored'
         vim.g.gruvbox_material_better_performance = 1
+
+
+        -- require("limei").setup({
+        --     --[[ palette = {
+        --         type       = "#8a938c", -- sage grey instead of olive (int, char, t_result)
+        --         logic      = "#9b8279", -- booleans/enums, no longer olive
+        --         navigation = "#a08a80", -- #include and paths, now rose-beige
+        --         numeric    = "#ab8168", -- numbers, copper instead of amber
+        --     }, ]]
+        --     palette = {
+        --         fg          = "#a29e98", -- was #ada9a3
+        --         variable    = "#a29e98",
+        --         callable    = "#948b84",
+        --         structure   = "#8f7c74",
+        --         literal     = "#838a7e",
+        --         numeric     = "#998a76",
+        --         type        = "#94917e",
+        --         symbol      = "#898388",
+        --         logic       = "#878571",
+        --         conflict    = "#8f7973",
+        --         transform   = "#907d6e",
+        --         error       = "#8f797b",
+        --         information = "#7b8082",
+        --         navigation  = "#8d8874",
+        --         success     = "#7a8273",
+        --         warning     = "#998a76",
+        --     },
+        --     highlights = {
+        --         LimeiOperator = { fg = "#837f78" }, -- ->, -, ==, < are plain grey
+        --         MCursor = { fg = "#101010", bg = "#8d818a" },
+        --     },
+        -- })
+
+        require("limei").setup({
+            palette = {
+                fg          = "#a29e98",
+                variable    = "#a29e98",
+                callable    = "#948b84",
+                structure   = "#8f7c74",
+                literal     = "#838a7e",
+                numeric     = "#9d8678", -- copper (was #998a76 amber)
+                type        = "#8d928e", -- sage grey (was #94917e olive)
+                symbol      = "#898388",
+                logic       = "#938580", -- rose-beige (was #878571 olive)
+                conflict    = "#8f7973",
+                transform   = "#907d6e",
+                error       = "#8f797b",
+                information = "#7b8082",
+                navigation  = "#998c87", -- rose-beige (was #8d8874 olive-gold)
+                success     = "#7a8273",
+                warning     = "#998a76",
+            },
+            highlights = {
+                LimeiOperator = { fg = "#837f78" }, -- ->, -, ==, < are plain grey
+                MCursor = { fg = "#101010", bg = "#8d818a" },
+            },
+        })
+
         vim.cmd.colorscheme('limei')
     end,
 }
