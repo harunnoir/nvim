@@ -1,4 +1,4 @@
--- Run code: <leader>rr runs the visual selection, or the whole buffer when
+-- Run code: <leader>r runs the visual selection, or the whole buffer when
 -- nothing is selected. The language comes from the filetype.
 -- C++ uses the current GCC from sh/lang/c.sh (C++23) when it is installed.
 local cxx = vim.fn.executable('g++-latest') == 1 and 'g++-latest -std=c++23' or 'c++'

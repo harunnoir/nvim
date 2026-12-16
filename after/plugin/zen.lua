@@ -1,4 +1,4 @@
--- ~/.config/nvim/after/plugins/zen.lua
+-- Zen mode: <leader>z hides the editor chrome (numbers, signs, statusline) and brings it back.
 
 local zen_enabled = false
 local saved_options = {}

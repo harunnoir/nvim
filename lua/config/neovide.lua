@@ -3,14 +3,14 @@
 -- ==========================================
 
 if not vim.g.neovide then
-  return
+    return
 end
 
 -- ==========================================
 -- FONT
 -- ==========================================
 
-vim.o.guifont = "IoskeleyMono Nerd Font Mono:h14"
+vim.o.guifont = 'IoskeleyMono Nerd Font Mono:h14'
 vim.opt.linespace = 2
 
 -- ==========================================
@@ -61,7 +61,7 @@ vim.g.neovide_position_animation_length = 0.10
 -- CURSOR EFFECTS
 -- ==========================================
 
-vim.g.neovide_cursor_vfx_mode = "none"
+vim.g.neovide_cursor_vfx_mode = 'none'
 
 -- ==========================================
 -- TEXT RENDERING
@@ -77,24 +77,23 @@ vim.g.neovide_text_contrast = 0.5
 vim.g.neovide_scale_factor = 1.0
 
 local function change_scale(delta)
-  vim.g.neovide_scale_factor =
-    vim.g.neovide_scale_factor * delta
+    vim.g.neovide_scale_factor = vim.g.neovide_scale_factor * delta
 end
 
 -- Zoom in
-vim.keymap.set("n", "<C-=>", function()
-  change_scale(1.1)
-end, { desc = "Neovide Zoom In" })
+vim.keymap.set('n', '<C-=>', function()
+    change_scale(1.1)
+end, { desc = 'Neovide Zoom In' })
 
 -- Zoom out
-vim.keymap.set("n", "<C-->", function()
-  change_scale(1 / 1.1)
-end, { desc = "Neovide Zoom Out" })
+vim.keymap.set('n', '<C-->', function()
+    change_scale(1 / 1.1)
+end, { desc = 'Neovide Zoom Out' })
 
 -- Reset zoom
-vim.keymap.set("n", "<C-0>", function()
-  vim.g.neovide_scale_factor = 1.0
-end, { desc = "Neovide Reset Zoom" })
+vim.keymap.set('n', '<C-0>', function()
+    vim.g.neovide_scale_factor = 1.0
+end, { desc = 'Neovide Reset Zoom' })
 
 -- ==========================================
 -- CLIPBOARD
@@ -102,16 +101,15 @@ end, { desc = "Neovide Reset Zoom" })
 
 local map = vim.keymap.set
 
-map({ "n", "v" }, "<D-c>", '"+y')
-map({ "n", "v" }, "<D-x>", '"+d')
-map({ "n", "v" }, "<D-v>", '"+p')
-map("i", "<D-v>", '<C-r>+')
+map({ 'n', 'v' }, '<D-c>', '"+y')
+map({ 'n', 'v' }, '<D-x>', '"+d')
+map({ 'n', 'v' }, '<D-v>', '"+p')
+map('i', '<D-v>', '<C-r>+')
 
 -- ==========================================
 -- FULLSCREEN
 -- ==========================================
 
-map("n", "<F11>", function()
-  vim.g.neovide_fullscreen =
-    not vim.g.neovide_fullscreen
-end, { desc = "Toggle Fullscreen" })
+map('n', '<F11>', function()
+    vim.g.neovide_fullscreen = not vim.g.neovide_fullscreen
+end, { desc = 'Toggle Fullscreen' })

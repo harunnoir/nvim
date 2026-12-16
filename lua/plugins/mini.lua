@@ -1,4 +1,5 @@
--- mini.nvim: one plugin, six small tools. Only these modules are used.
+-- mini.nvim: one plugin, several small tools. Only these modules are used.
+-- (mini.statusline is set up in after/plugin/statusline.lua.)
 return {
     'nvim-mini/mini.nvim',
     config = function()
@@ -6,8 +7,6 @@ return {
         require('mini.ai').setup({ n_lines = 300 })
 
         require('mini.pairs').setup()
-
-        require('mini.statusline').setup()
 
         -- Surround, with vim-surround's keys because flash.lua owns `s`:
         --   ysiw"   wrap the word        yss)   wrap the line      ds"   delete the quotes

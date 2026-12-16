@@ -7,7 +7,7 @@ local function map(modes, lhs, rhs, desc, extra)
 end
 
 map({ 'n', 'x' }, '<Space>', '<Nop>', 'Leader')
-map('n', '<Esc>', function() vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1); vim.cmd.nohlsearch() end, 'Clear search highlight and multicursors')
+map('n', '<Esc>', '<cmd>nohlsearch<cr>', 'Clear search highlight')
 map({ 'n', 'i', 'x' }, '<C-s>', '<cmd>write<cr>', 'Write file')
 map('n', '<leader>s', '<cmd>write<cr>', 'Save file')
 map('n', '<BS>', '<C-^>', 'Alternate buffer')

@@ -11,7 +11,7 @@ return {
     config = function()
         vim.g.everforest_background = 'medium'
 
-        vim.g.gruvbox_material_background = 'medium'
+        vim.g.gruvbox_material_background = 'soft'
         vim.g.gruvbox_material_foreground = 'material'
         vim.g.gruvbox_material_enable_italic = 1
         vim.g.gruvbox_material_ui_contrast = 'low'
@@ -20,7 +20,6 @@ return {
         vim.g.gruvbox_material_diagnostic_text_highlight = 1
         vim.g.gruvbox_material_diagnostic_virtual_text = 'colored'
         vim.g.gruvbox_material_better_performance = 1
-
 
         -- require("limei").setup({
         --     --[[ palette = {
@@ -53,42 +52,73 @@ return {
         --     },
         -- })
 
-        require("limei").setup({
+        --[[ require('limei').setup({
             palette = {
-                fg          = "#a29e98",
-                variable    = "#a29e98",
-                callable    = "#948b84",
-                structure   = "#8f7c74",
-                literal     = "#838a7e",
-                numeric     = "#9d8678", -- copper (was #998a76 amber)
-                type        = "#8d928e", -- sage grey (was #94917e olive)
-                symbol      = "#898388",
-                logic       = "#938580", -- rose-beige (was #878571 olive)
-                conflict    = "#8f7973",
-                transform   = "#907d6e",
-                error       = "#8f797b",
-                information = "#7b8082",
-                navigation  = "#998c87", -- rose-beige (was #8d8874 olive-gold)
-                success     = "#7a8273",
-                warning     = "#998a76",
+                fg = '#a29e98',
+                variable = '#a29e98',
+                callable = '#948b84',
+                structure = '#8f7c74',
+                literal = '#838a7e',
+                numeric = '#9d8678', -- copper (was #998a76 amber)
+                type = '#8d928e', -- sage grey (was #94917e olive)
+                symbol = '#898388',
+                logic = '#938580', -- rose-beige (was #878571 olive)
+                conflict = '#8f7973',
+                transform = '#907d6e',
+                error = '#8f797b',
+                information = '#7b8082',
+                navigation = '#998c87', -- rose-beige (was #8d8874 olive-gold)
+                success = '#7a8273',
+                warning = '#998a76',
             },
             highlights = {
-                LimeiOperator = { fg = "#837f78" }, -- ->, -, ==, < are plain grey
-                MCursor = { fg = "#101010", bg = "#8d818a" },
+                LimeiOperator = { fg = '#837f78' }, -- ->, -, ==, < are plain grey
+                MCursor = { fg = '#101010', bg = '#8d818a' },
 
-                WinSeparator = { fg = "#373330" },
+                WinSeparator = { fg = '#373330' },
 
                 -- active matching bracket/quote: dead brick red
-                MatchParen          = { fg = "#937770", bold = true },
-                LimeiMatchDelimiter = { fg = "#937770", bold = true },
+                MatchParen = { fg = '#937770', bold = true },
+                LimeiMatchDelimiter = { fg = '#937770', bold = true },
 
                 -- matching symbols: background only, no underline
-                LspReferenceText  = { bg = "#171717" },
-                LspReferenceRead  = { bg = "#171717" },
-                LspReferenceWrite = { bg = "#171717" },
+                LspReferenceText = { bg = '#171717' },
+                LspReferenceRead = { bg = '#171717' },
+                LspReferenceWrite = { bg = '#171717' },
             },
-        })
+        }) ]]
 
-        vim.cmd.colorscheme('limei')
+require('limei').setup({
+    palette = {
+        fg = '#a9a59f',
+        variable = '#a9a59f',
+        callable = '#988a7f',
+        structure = '#967a6d',
+        literal = '#818b7a',
+        numeric = '#a1876b',
+        type = '#93917b',       -- sage grey drifting back toward olive
+        symbol = '#8b8289',
+        logic = '#8d866d',      -- olive returns
+        error = '#967679',
+        information = '#798183',
+        navigation = '#948a71', -- olive-gold returns
+        success = '#78846d',
+        warning = '#9f886a',
+        conflict = '#96766d',
+        transform = '#977b64',
+    },
+    highlights = {
+        LimeiOperator = { fg = '#837f78' },
+        MCursor = { fg = '#101010', bg = '#8d818a' },
+        WinSeparator = { fg = '#373330' },
+        MatchParen = { fg = '#9b7469', bold = true },
+        LimeiMatchDelimiter = { fg = '#9b7469', bold = true },
+        LspReferenceText = { bg = '#171717' },
+        LspReferenceRead = { bg = '#171717' },
+        LspReferenceWrite = { bg = '#171717' },
+    },
+})
+
+        vim.cmd.colorscheme('gruvbox-material')
     end,
 }
