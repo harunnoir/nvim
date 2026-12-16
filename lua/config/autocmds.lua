@@ -6,13 +6,18 @@ local function group(name)
 end
 
 -- Show which text was yanked.
-api.nvim_create_autocmd('TextYankPost', {
+vim.api.nvim_create_autocmd('TextYankPost', {
+    callback = function()
+        vim.hl.on_yank({ higroup = 'Visual', timeout = 150 })
+    end,
+})
+--[[ api.nvim_create_autocmd('TextYankPost', {
     group = group('yank'),
     desc = 'Flash yanked text',
     callback = function()
         vim.hl.on_yank({ timeout = 150 })
     end,
-})
+}) ]]
 
 -- Reload files changed outside Neovim.
 api.nvim_create_autocmd({ 'FocusGained', 'TermClose', 'TermLeave' }, {

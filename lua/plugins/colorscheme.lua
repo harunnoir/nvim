@@ -88,36 +88,91 @@ return {
             },
         }) ]]
 
-require('limei').setup({
-    palette = {
-        fg = '#a9a59f',
-        variable = '#a9a59f',
-        callable = '#988a7f',
-        structure = '#967a6d',
-        literal = '#818b7a',
-        numeric = '#a1876b',
-        type = '#93917b',       -- sage grey drifting back toward olive
-        symbol = '#8b8289',
-        logic = '#8d866d',      -- olive returns
-        error = '#967679',
-        information = '#798183',
-        navigation = '#948a71', -- olive-gold returns
-        success = '#78846d',
-        warning = '#9f886a',
-        conflict = '#96766d',
-        transform = '#977b64',
-    },
-    highlights = {
-        LimeiOperator = { fg = '#837f78' },
-        MCursor = { fg = '#101010', bg = '#8d818a' },
-        WinSeparator = { fg = '#373330' },
-        MatchParen = { fg = '#9b7469', bold = true },
-        LimeiMatchDelimiter = { fg = '#9b7469', bold = true },
-        LspReferenceText = { bg = '#171717' },
-        LspReferenceRead = { bg = '#171717' },
-        LspReferenceWrite = { bg = '#171717' },
-    },
-})
+        require('limei').setup({
+            palette = {
+                fg = '#a9a59f',
+                variable = '#a9a59f',
+                callable = '#988a7f',    -- taupe, restored
+                structure = '#967a6d',
+                literal = '#818b7a',
+                numeric = '#a48471',     -- copper
+                type = '#849b88',        -- sage grey
+                symbol = '#8b8289',
+                -- symbol = '#a47083',    -- dimmed pink (was #8b8289 lavender-grey)
+                -- symbol = '#9b697b',    -- dimmer pink (was #a47083)
+                logic = '#9a7f86',       -- dusty mauve
+                conflict = '#9a6f68',
+                transform = '#977b64',
+                error = '#967679',
+                information = '#798183',
+                navigation = '#a0937c',  -- greige
+                success = '#78846d',
+                warning = '#9f886a',
+            },
+            highlights = {
+                LimeiOperator = { fg = '#837f78' },
+                MCursor = { fg = '#101010', bg = '#8d818a' },
+
+                WinSeparator = { fg = '#373330' },
+
+                MatchParen = { fg = '#98746b', bold = true },
+                LimeiMatchDelimiter = { fg = '#98746b', bold = true },
+
+                LspReferenceText = { bg = '#171717' },
+                LspReferenceRead = { bg = '#171717' },
+                LspReferenceWrite = { bg = '#171717' },
+
+                -- sticky scope header (nvim-treesitter-context)
+                TreesitterContext = { bg = '#1a1917' },
+                TreesitterContextLineNumber = { fg = '#64605a', bg = '#1a1917' },
+                TreesitterContextBottom = { underline = true, sp = '#373330' },
+                TreesitterContextLineNumberBottom = { underline = true, sp = '#373330' },
+                TreesitterContextSeparator = { fg = '#373330' },
+
+                -- active line: warm, visible, but still well below the visual selection (#292724)
+                CursorLine = { bg = 'NONE' },
+                CursorLineSign = { bg = '#1c1a18' },
+                CursorLineFold = { bg = '#1c1a18' },
+
+                -- line number of the active line carries the accent
+                CursorLineNr = { fg = '#a2736c', bg = '#1c1a18', bold = true },
+
+
+
+
+                Visual = { bg = '#3a2b29' },      -- brick wash, same hue family as the line number
+                VisualNOS = { bg = '#3a2b29' },
+
+                -- jump label: colored letter, no background
+                FlashLabel = { fg = '#b5806f', bg = 'NONE', bold = true },
+
+                -- other matches: quiet grey text
+                FlashMatch = { fg = '#837f78', bg = 'NONE' },
+
+                -- the match you're currently on
+                FlashCurrent = { fg = '#a9a59f', bg = 'NONE', bold = true },
+
+                -- everything else dims while jumping
+                FlashBackdrop = { fg = '#4a4641' },
+
+                -- the search prompt
+                FlashPrompt = { bg = 'NONE' },
+                FlashPromptIcon = { fg = '#a2736c', bg = 'NONE' },
+    -- the folded line: same warm tone as the active line
+    Folded = { fg = '#8a857d', bg = '#1c1a18' },
+    UfoFoldedBg = { bg = '#1c1a18' },
+    UfoFoldedFg = { fg = '#8a857d' },
+
+    -- the "󰁂 12 lines" count and ellipsis
+    UfoFoldedEllipsis = { fg = '#a2736c', bg = '#1c1a18', bold = true },
+
+    -- when your cursor is on the fold: a touch brighter
+    UfoCursorFoldedLine = { bg = '#221f1c' },
+
+    FoldColumn = { fg = '#5a5650', bg = 'NONE' },
+
+            },
+        })
 
         vim.cmd.colorscheme('gruvbox-material')
     end,
