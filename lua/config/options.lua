@@ -94,7 +94,7 @@ opt.splitkeep = 'screen'
 
 -- Show invisible characters.
 opt.list = true
-opt.listchars = { space = '·', eol = '⤶', tab = '⇢ ', nbsp = '␣', extends = '…' } -- ↲ ⤶ ↵ ↴ → » ⇢ ⇥
+opt.listchars = { space = '·', eol = '⤶', tab = '→ ', nbsp = '␣', extends = '›' } -- ↲ ⤶ ↵ ↴ → » ⇢ ⇥
 --[[ opt.listchars = {
   space    = '·',
   tab      = '→ ',

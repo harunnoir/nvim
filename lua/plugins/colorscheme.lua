@@ -75,6 +75,17 @@ return {
             highlights = {
                 LimeiOperator = { fg = "#837f78" }, -- ->, -, ==, < are plain grey
                 MCursor = { fg = "#101010", bg = "#8d818a" },
+
+                WinSeparator = { fg = "#373330" },
+
+                -- active matching bracket/quote: dead brick red
+                MatchParen          = { fg = "#937770", bold = true },
+                LimeiMatchDelimiter = { fg = "#937770", bold = true },
+
+                -- matching symbols: background only, no underline
+                LspReferenceText  = { bg = "#171717" },
+                LspReferenceRead  = { bg = "#171717" },
+                LspReferenceWrite = { bg = "#171717" },
             },
         })
 

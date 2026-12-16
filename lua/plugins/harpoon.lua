@@ -1,8 +1,8 @@
-return {
-    "nvim-lua/plenary.nvim",
+--[[ return {
+    -- "nvim-lua/plenary.nvim",
     {
         src = "ThePrimeagen/harpoon",
-        version = "harpoon2",
+        version = 'harpoon2',
         config = function()
             require("harpoon"):setup({
                 settings = {
@@ -12,4 +12,5 @@ return {
             })
         end,
     },
-}
+} ]]
+return {}
