@@ -158,18 +158,18 @@ return {
                 -- the search prompt
                 FlashPrompt = { bg = 'NONE' },
                 FlashPromptIcon = { fg = '#a2736c', bg = 'NONE' },
-    -- the folded line: same warm tone as the active line
-    Folded = { fg = '#8a857d', bg = '#1c1a18' },
-    UfoFoldedBg = { bg = '#1c1a18' },
-    UfoFoldedFg = { fg = '#8a857d' },
+                -- the folded line: same warm tone as the active line
+                Folded = { fg = '#8a857d', bg = '#1c1a18' },
+                UfoFoldedBg = { bg = '#1c1a18' },
+                UfoFoldedFg = { fg = '#8a857d' },
 
-    -- the "󰁂 12 lines" count and ellipsis
-    UfoFoldedEllipsis = { fg = '#a2736c', bg = '#1c1a18', bold = true },
+                -- the "󰁂 12 lines" count and ellipsis
+                UfoFoldedEllipsis = { fg = '#a2736c', bg = '#1c1a18', bold = true },
 
-    -- when your cursor is on the fold: a touch brighter
-    UfoCursorFoldedLine = { bg = '#221f1c' },
+                -- when your cursor is on the fold: a touch brighter
+                UfoCursorFoldedLine = { bg = '#221f1c' },
 
-    FoldColumn = { fg = '#5a5650', bg = 'NONE' },
+                FoldColumn = { fg = '#5a5650', bg = 'NONE' },
 
             },
         })
