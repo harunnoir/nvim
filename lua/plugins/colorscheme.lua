@@ -258,6 +258,6 @@ return {
             },
         })
 
-        vim.cmd.colorscheme('gruvbox-material')
+        vim.cmd.colorscheme('limei')
     end,
 }
