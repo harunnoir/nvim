@@ -13,15 +13,14 @@
 - [x] Pinned Neovim, `sh/check.sh`, CI workflow, and the loader skips duplicate plugins.
 - [x] Removed dead plugin files, pruned stale lockfile entries, and fixed the `<leader>pd` key collision.
 - [x] Run `stylua .` once and commit; `sh/check.sh` now checks formatting.
+- [x] Removed unused colorschemes, demo files (`extra/`, `.notes`, `paper`) and `punchlist.nvim`.
 
 ## Next
 
-- [ ] Confirm the GitHub workflow passes on the first push (it was written without being run).
 - [ ] Tests for the loader as a script in the repo: flat, grouped, mixed, duplicate and malformed specs.
 - [ ] Debugging with `nvim-dap` (codelldb for C/C++/Rust, delve for Go), only when needed.
 - [ ] Notes attached to lines of code, outside the file (a bookmarks-style plugin).
 - [ ] Show formatter and linter problems without interrupting typing.
-- [ ] Try `punchlist.nvim` for a while; delete `lua/plugins/punchlist.lua` if it stays unused.
 - [ ] Decide whether `beancount.nvim` stays.
 - [ ] Keep `NVIM_TESTED` in sync with the Neovim release you actually use.
 - [ ] Let installation install zk for taking notes.

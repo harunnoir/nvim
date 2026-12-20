@@ -11,12 +11,14 @@ Contents ~
 ==============================================================================
 LAYOUT                                                         *config-layout*
 
+  lua/config/    options, autocmds, keymaps, lsp setup and the plugin loader
   lua/plugins/   one file per feature; every file in it is loaded
   lsp/           one file per language server
   after/ftplugin per-filetype settings (indent width, columns)
-  ftdetect/      file types (notes.lua, solidity.lua)
-  syntax/ indent/ colors/ queries/    examples for the "notes" file type,
-                 the `paper` colorscheme and a Lua folding query
+  after/plugin/  small features that are not plugins
+  ftdetect/      file types (solidity.lua)
+  queries/       treesitter query overrides (Lua folds)
+  doc/           this page (`:help config`)
 
 ==============================================================================
 TOOLS FOLDERS                                                    *config-tools*

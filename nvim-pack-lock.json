@@ -34,14 +34,6 @@
       "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
       "src": "https://github.com/sindrets/diffview.nvim"
     },
-    "everforest": {
-      "rev": "85a86eb62409e3ec88713bff3d1b9d7374e112e4",
-      "src": "https://github.com/sainnhe/everforest"
-    },
-    "farout.nvim": {
-      "rev": "ebfcb874c3ebdb86fff8f22de4ae0944c3fa2bbc",
-      "src": "https://github.com/thallada/farout.nvim"
-    },
     "flash.nvim": {
       "rev": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
       "src": "https://github.com/folke/flash.nvim"
@@ -61,19 +53,6 @@
     "gruvbox-material": {
       "rev": "11d779b26a9ab2b3db8c22c6ac9fb6e8ed4fea79",
       "src": "https://github.com/sainnhe/gruvbox-material"
-    },
-    "lackluster.nvim": {
-      "rev": "70dd682e564784893b984deb51dd5ddd263c8cc7",
-      "src": "https://github.com/slugbyte/lackluster.nvim"
-    },
-    "limei.nvim": {
-      "rev": "ff378448e4f668a5969b30e5dc3f8c866309cd47",
-      "src": "https://github.com/harunnoir/limei.nvim",
-      "version": "'stable/v1.3'"
-    },
-    "miasma.nvim": {
-      "rev": "627f2e1cac91de0d1d4dd7472b506a30f41b2b7d",
-      "src": "https://github.com/xero/miasma.nvim"
     },
     "mini.nvim": {
       "rev": "39334e0f4dec24ef159945067e222318392a65c5",
@@ -128,10 +107,6 @@
     "promise-async": {
       "rev": "119e8961014c9bfaf1487bf3c2a393d254f337e2",
       "src": "https://github.com/kevinhwang91/promise-async"
-    },
-    "punchlist.nvim": {
-      "rev": "b39243710b50aaba5d9027321e821ab3fb527e46",
-      "src": "https://github.com/daler/punchlist.nvim"
     },
     "render-markdown.nvim": {
       "rev": "a67f826164c38c836fc6060f32b275c4c43317a7",

@@ -169,7 +169,6 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 
 | Key | Mode | Does | Defined in |
 |---|---|---|---|
-| `<CR>` | n | Toggle checkbox | `after/ftplugin/notes.lua` |
 | `q` | n | Close the Python documentation window | `after/plugin/pydoc.lua` |
 | `K` | n | Python documentation for the word under the cursor | `after/plugin/pydoc.lua` |
 | `q` | n | Close window | `lua/config/autocmds.lua` |

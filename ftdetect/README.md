@@ -2,11 +2,7 @@
 
 Each file here maps file names to a filetype. Neovim runs them at startup.
 
-Examples in this folder:
-- `notes.lua`: any `*.notes` file becomes filetype `notes`.
-- `solidity.lua`: `*.sol` files become `solidity` (used by the Solidity language server).
+`solidity.lua` makes `*.sol` files filetype `solidity`, which switches on the
+Solidity language server in `lsp/solidity.lua`.
 
-Try it: `nvim todo.notes`, then `:set filetype?` prints `filetype=notes`. The same
-filetype then loads `syntax/notes.vim`, `indent/notes.vim` and `after/ftplugin/notes.lua`.
-
-To add your own, copy `notes.lua` and change the extension and the filetype name.
+To add your own, create `ftdetect/<name>.lua` and call `vim.filetype.add({ ... })`.

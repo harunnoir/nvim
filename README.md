@@ -66,8 +66,8 @@ are small and Neovim manages them itself.
 
 ## Layout
 
-Every directory Neovim reads is here. Six hold a small working example, and each has a
-README that says what the folder is for.
+Every directory Neovim reads is here. `ftdetect/`, `queries/` and `doc/` each have a README
+saying what the folder is for.
 
     init.lua               table of contents
     lua/config/            options, autocmds, keymaps, lsp setup, and the plugin loader
@@ -76,14 +76,10 @@ README that says what the folder is for.
     after/ftplugin/        per-filetype indent and column settings (loaded last, so they win)
     after/plugin/          small features that are not plugins (run, statusline, zen, pydoc)
     spell/                 your spelling dictionary
-    extra/                 optional plugins, not loaded; move one into lua/plugins/
     sh/                    installers; sh/lang/ has one script per language
-    ftdetect/              teach Neovim a new file type (example: *.notes)
-    indent/                indent rules for a filetype (example: notes)
-    syntax/                regex highlighting for a filetype with no parser (example: notes)
-    colors/                your own colorscheme (example: `:colorscheme paper`)
-    queries/               treesitter query overrides (example: Lua folds)
-    doc/                   your own `:help` pages (example: `:help config`)
+    ftdetect/              file types (solidity.lua)
+    queries/               treesitter query overrides (lua/folds.scm: Lua block folds)
+    doc/                   your own `:help` pages (`:help config`)
     KEYS.md                every key, by group, and the file that defines it
 
 Naming rule: a file is named for the job it does (`files.lua`, `format.lua`, `ai.lua`), not for the
@@ -108,7 +104,7 @@ plugin that does it, so you can swap the plugin and keep the file.
 
 | To...                    | Do this                                                         |
 |--------------------------|-----------------------------------------------------------------|
-| add a plugin             | create `lua/plugins/<name>.lua` (copy any file there or from `extra/`) and restart |
+| add a plugin             | create `lua/plugins/<name>.lua` (copy any file there) and restart  |
 | remove a plugin          | delete its file, then `:lua vim.pack.del({ 'name' })`           |
 | update plugins           | `:lua vim.pack.update()`, review, confirm; commit the lockfile  |
 | add a language server    | create `lsp/<name>.lua` (copy any file there)                   |
@@ -141,7 +137,6 @@ Then add a `check` line to `sh/doctor.sh`, a row to the language table below, an
 | Formatter does nothing | `:ConformInfo` shows which formatter ran and why not |
 | A plugin fails to load at startup | the red message names the file in `lua/plugins/`; for a half-cloned plugin delete its folder in `~/.local/share/nvim/site/pack/core/opt/` and restart |
 | Colors or icons look wrong | the terminal font must be a Nerd Font |
-| Messages or `:` look odd after an update | the command line is Neovim's classic one; `extra/cmdline.lua` (floating command line) is off because it uses the private `vim._core.ui2` |
 | A key does nothing | `:verbose map <key>` says who owns it |
 
 ## What each language gets
