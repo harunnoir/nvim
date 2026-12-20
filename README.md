@@ -66,15 +66,17 @@ are small and Neovim manages them itself.
 
 ## Layout
 
-Every directory Neovim reads is here. `ftdetect/`, `queries/` and `doc/` each have a README
-saying what the folder is for.
+Every directory Neovim reads is here. `ftdetect/`, `queries/`, `doc/` and `spell/` each
+have a README saying what the folder is for. Neovim itself keeps downloaded plugins and
+parsers in `~/.local/share/nvim` and its state in `~/.local/state/nvim`; this repo only
+holds the versioned config.
 
     init.lua               table of contents
     lua/config/            options, autocmds, keymaps, lsp setup, and the plugin loader
     lua/plugins/           one file per feature; every file here is loaded
     lsp/                   one file per language server; switched on when its binary exists
     after/ftplugin/        per-filetype indent and column settings (loaded last, so they win)
-    after/plugin/          small features that are not plugins (run, statusline, zen, pydoc)
+    after/plugin/          small features that are not plugins, loaded after plugins (run, statusline, zen, pydoc)
     spell/                 your spelling dictionary
     sh/                    installers; sh/lang/ has one script per language
     ftdetect/              file types (solidity.lua)

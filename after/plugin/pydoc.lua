@@ -1,5 +1,4 @@
--- after/plugins/docpy.lua
-
+-- after/plugin/pydoc.lua
 -- Python documentation using pydoc
 local function pydoc(topic, vertical)
     topic = topic or vim.fn.expand('<cword>')
