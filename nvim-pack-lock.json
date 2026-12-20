@@ -42,10 +42,6 @@
       "rev": "ebfcb874c3ebdb86fff8f22de4ae0944c3fa2bbc",
       "src": "https://github.com/thallada/farout.nvim"
     },
-    "fine-cmdline.nvim": {
-      "rev": "6e646f4da6afe856e36f3d952489b723d1475638",
-      "src": "https://github.com/VonHeikemen/fine-cmdline.nvim"
-    },
     "flash.nvim": {
       "rev": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
       "src": "https://github.com/folke/flash.nvim"
@@ -66,31 +62,14 @@
       "rev": "11d779b26a9ab2b3db8c22c6ac9fb6e8ed4fea79",
       "src": "https://github.com/sainnhe/gruvbox-material"
     },
-    "harpoon": {
-      "rev": "1bc17e3e42ea3c46b33c0bbad6a880792692a1b3",
-      "src": "https://github.com/ThePrimeagen/harpoon",
-      "version": "'harpoon2'"
-    },
-    "kanagawa.nvim": {
-      "rev": "bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3",
-      "src": "https://github.com/rebelot/kanagawa.nvim"
-    },
     "lackluster.nvim": {
       "rev": "70dd682e564784893b984deb51dd5ddd263c8cc7",
       "src": "https://github.com/slugbyte/lackluster.nvim"
-    },
-    "lazy.nvim": {
-      "rev": "306a05526ada86a7b30af95c5cc81ffba93fef97",
-      "src": "https://github.com/folke/lazy.nvim"
     },
     "limei.nvim": {
       "rev": "ff378448e4f668a5969b30e5dc3f8c866309cd47",
       "src": "https://github.com/harunnoir/limei.nvim",
       "version": "'stable/v1.3'"
-    },
-    "melange-nvim": {
-      "rev": "ce42f6b629beeaa00591ba73a77d3eeac4cf28ce",
-      "src": "https://github.com/savq/melange-nvim"
     },
     "miasma.nvim": {
       "rev": "627f2e1cac91de0d1d4dd7472b506a30f41b2b7d",
@@ -99,19 +78,6 @@
     "mini.nvim": {
       "rev": "39334e0f4dec24ef159945067e222318392a65c5",
       "src": "https://github.com/nvim-mini/mini.nvim"
-    },
-    "mini.statusline": {
-      "rev": "d7133a9a244a8d93ccee42ff37fb9499af5956fb",
-      "src": "https://github.com/nvim-mini/mini.statusline"
-    },
-    "neo-tree.nvim": {
-      "rev": "1a14083046d96e88e361d1da00761c40d45012f3",
-      "src": "https://github.com/nvim-neo-tree/neo-tree.nvim",
-      "version": "'v3.x'"
-    },
-    "neovim": {
-      "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
-      "src": "https://github.com/rose-pine/neovim"
     },
     "norminette42.nvim": {
       "rev": "4f6448fb9812a2405e0b9c7880c914de08d4e9f9",
@@ -124,10 +90,6 @@
     "nvim-lint": {
       "rev": "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
       "src": "https://github.com/mfussenegger/nvim-lint"
-    },
-    "nvim-tree.lua": {
-      "rev": "63b7330372413763319678e97cd8fba525d64994",
-      "src": "https://github.com/nvim-tree/nvim-tree.lua"
     },
     "nvim-treesitter": {
       "rev": "ff9ed1238a7ddc18bdce65b5ef94e62b441fb5f1",
@@ -146,10 +108,6 @@
     "nvim-ufo": {
       "rev": "ab3eb124062422d276fae49e0dd63b3ad1062cfc",
       "src": "https://github.com/kevinhwang91/nvim-ufo"
-    },
-    "nvim-web-devicons": {
-      "rev": "55ded669f2adc8bbf486a2f1a4c27e25d67f0e5e",
-      "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "oil-git-status.nvim": {
       "rev": "a3e2ccb00cb8822115e28a9a1791eda051d940c9",
@@ -183,29 +141,13 @@
       "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
       "src": "https://github.com/folke/snacks.nvim"
     },
-    "tiny-cmdline.nvim": {
-      "rev": "b6bb66ee46421b7965cbc961c9fae89310a87bd1",
-      "src": "https://github.com/rachartier/tiny-cmdline.nvim"
-    },
     "todo-comments.nvim": {
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
       "src": "https://github.com/folke/todo-comments.nvim"
     },
-    "trouble.nvim": {
-      "rev": "bd67efe408d4816e25e8491cc5ad4088e708a69a",
-      "src": "https://github.com/folke/trouble.nvim"
-    },
     "uv.nvim": {
       "rev": "62133bdaabba24e879a8b7fb8a75f24b54c2c9f6",
       "src": "https://github.com/benomahony/uv.nvim"
-    },
-    "vague.nvim": {
-      "rev": "73f8aaa866bf3d14dd0b0ab9e48c11794c1cb7ab",
-      "src": "https://github.com/vague-theme/vague.nvim"
-    },
-    "vesper.nvim": {
-      "rev": "1717b1ad657c94bec3fc2bdebb0c55452d9fe46d",
-      "src": "https://github.com/datsfilipe/vesper.nvim"
     },
     "vim-tmux-navigator": {
       "rev": "fb217852efb294a50a10507fc8d53709696b6e23",

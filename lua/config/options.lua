@@ -6,15 +6,22 @@ local opt = vim.opt
 -- Neovim finds the tools even when the shell never exported PATH. No file means the
 -- default, ~/.local.
 local home = vim.uv.os_homedir() or vim.env.HOME
-local dirs = { home .. '/go/bin', (vim.env.CARGO_HOME or (home .. '/.cargo')) .. '/bin', home .. '/.local/bin' }
+local gopath = vim.env.GOPATH
+if (not gopath or gopath == '') and vim.fn.executable('go') == 1 then
+    gopath = vim.fn.systemlist({ 'go', 'env', 'GOPATH' })[1]
+end
+local go_bin = ((gopath and gopath ~= '') and gopath or (home .. '/go')) .. '/bin'
+local dirs = { go_bin, (vim.env.CARGO_HOME or (home .. '/.cargo')) .. '/bin', home .. '/.local/bin' }
 
 local core, lang = vim.env.NVIM_TOOLS_HOME, vim.env.NVIM_LANG_HOME
-if not core then
+if not core or not lang then
     local file = io.open(vim.fn.stdpath('state') .. '/tools-home')
     if file then
-        core = vim.trim(file:read('*l') or '')
-        lang = lang or vim.trim(file:read('*l') or '')
+        local saved_core = vim.trim(file:read('*l') or '')
+        local saved_lang = vim.trim(file:read('*l') or '')
         file:close()
+        core = core or saved_core
+        lang = lang or saved_lang
     end
 end
 core = (core and core ~= '') and core or nil
@@ -94,7 +101,7 @@ opt.splitkeep = 'screen'
 
 -- Show invisible characters.
 opt.list = true
-opt.listchars = { space = '·', eol = '⤶', tab = '→ ', nbsp = '␣', extends = '›' } -- ↲ ⤶ ↵ ↴ → » ⇢ ⇥
+opt.listchars = { space = '·', eol = '↵', tab = '→ ', nbsp = '␣', extends = '›' } -- ↲ ⤶ ↵ ↴ → » ⇢ ⇥
 --[[ opt.listchars = {
   space    = '·',
   tab      = '→ ',

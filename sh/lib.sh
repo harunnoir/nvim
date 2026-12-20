@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 # lib.sh -- helpers shared by every script in sh/. Source it; never run it.
 # POSIX sh only. Nothing here uses root: everything goes into one tools folder.
 # The sourcing script sets HERE (the sh/ directory) before sourcing this file.

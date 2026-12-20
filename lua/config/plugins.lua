@@ -9,6 +9,8 @@
 --   { 'owner/a', 'owner/b' }                        a group of entries
 --
 -- Without `version`, the repository's default branch is used.
+-- An entry with `src` may also have `name`, `version` and `config`; anything
+-- else is reported instead of being silently ignored.
 -- Files load in alphabetical order. Neovim's own `vim.pack` fetches the plugins
 -- and pins them in nvim-pack-lock.json (commit it).
 
@@ -24,6 +26,7 @@ end
 
 local specs, configs = {}, {}
 local seen = {} -- url -> spec, so a plugin listed by two files is added once
+local spec_fields = { src = true, name = true, version = true, config = true }
 
 -- sh/install.sh reads this flag to know whether the headless install worked.
 local function report(message)
@@ -38,6 +41,11 @@ local function add(entry, name)
     if type(entry) ~= 'table' then
         report('plugins/' .. name .. '.lua: an entry must be a string or a table')
     elseif type(entry.src) == 'string' then
+        for key in pairs(entry) do
+            if type(key) ~= 'string' or not spec_fields[key] then
+                report('plugins/' .. name .. '.lua: unknown field "' .. tostring(key) .. '"')
+            end
+        end
         -- `version` is passed through untouched: vim.pack tells a range object
         -- apart from a string, so it must never be converted with tostring().
         local src = url(entry.src)
@@ -59,6 +67,15 @@ local function add(entry, name)
             configs[#configs + 1] = { name = name, run = entry.config }
         end
     elseif #entry > 0 then
+        -- A group is only a list of entries. Per-entry fields belong on
+        -- `{ src = ..., config = ... }`; the file-level `config` is separate.
+        for key in pairs(entry) do
+            if type(key) ~= 'number' then
+                report(
+                    'plugins/' .. name .. '.lua: "' .. tostring(key) .. '" belongs on the file, not on a group entry'
+                )
+            end
+        end
         for _, inner in ipairs(entry) do
             add(inner, name)
         end

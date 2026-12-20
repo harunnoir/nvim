@@ -32,10 +32,7 @@ return {
                 },
 
                 git = {
-                    patterns = {
-                        'GitSign',
-                        'MiniDiffSign',
-                    },
+                    patterns = { 'GitSign' },
                 },
 
                 refresh = 50,

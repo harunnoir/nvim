@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 # tools.sh -- how each tool is described, detected and installed, without root.
 # For a tool NAME there are three entries: describe, installed, and install_NAME.
 # A name uses underscores where its command uses dashes (tree_sitter -> tree-sitter).
@@ -16,9 +17,9 @@ describe() {
     case $1 in
         nvim)
             if has nvim; then
-                echo "Neovim ${NVIM_VERSION:-v0.12.0} into $SHARE/neovim (you have $(nvim --version | head -n 1); it stays untouched)"
+                echo "Neovim ${NVIM_VERSION:-v0.13.0} into $SHARE/neovim (you have $(nvim --version | head -n 1); it stays untouched)"
             else
-                echo "Neovim ${NVIM_VERSION:-v0.12.0}, official release into $SHARE/neovim"
+                echo "Neovim ${NVIM_VERSION:-v0.13.0}, official release into $SHARE/neovim"
             fi ;;
         rg) echo "ripgrep, the search behind the picker (release binary into $BIN)" ;;
         fd) echo 'fd, the file finder behind the picker (release binary)' ;;
@@ -121,7 +122,7 @@ install_nvim() {
     # The release this config was tested with. A newer Neovim can break plugins or
     # the vim.pack API, so it is a decision, not a surprise: bump this line when
     # you have tried the new one, or run with NVIM_VERSION=latest to try it now.
-    NVIM_TESTED=v0.12.0
+    NVIM_TESTED=v0.13.0
     NVIM_VERSION=${NVIM_VERSION:-$NVIM_TESTED}
     if [ "$NVIM_VERSION" = latest ]; then
         url="https://github.com/neovim/neovim/releases/latest/download/$asset.tar.gz"

@@ -101,8 +101,8 @@ plugin that does it, so you can swap the plugin and keep the file.
 - **A plugin listed in two files is added once.** The loader keeps the first version it sees and
   warns if the second asks for a different one.
 - **Run `sh/check.sh`** before pushing; the GitHub workflow runs it on every push.
-- **Run `stylua .`** once after installing it (`sh/lang/lua.sh`), then commit. From then on
-  `sh/check.sh` keeps the Lua formatted, and `<leader>cf` formats a Lua file the same way.
+- **Run `stylua .`** after editing Lua (`sh/lang/lua.sh` installs it). `sh/check.sh` checks
+  formatting, and `<leader>cf` formats a Lua file the same way.
 
 ## Everyday edits
 
@@ -150,7 +150,7 @@ Then add a `check` line to `sh/doctor.sh`, a row to the language table below, an
 |------------|----------------------------|----------------------------|--------------------------|----------------------------|
 | C          | clangd                     | c_formatter_42             | clang-tidy, Norminette   | cc                         |
 | C++        | clangd                     | clang-format (tabs, 4)     | clang-tidy               | g++-latest -std=c++23, else c++ |
-| Python     | basedpyright               | autopep8, docformatter     | flake8, mypy             | python3                    |
+| Python     | basedpyright               | autopep8, docformatter     | flake8                   | python3                    |
 | Go         | gopls                      | gofumpt                    | gopls                    | go run                     |
 | Rust       | rust-analyzer              | rustfmt (via the server)   | clippy (via the server)  | rustc                      |
 | JS / TS    | typescript-language-server | Biome                      | Biome                    | node (TS needs Node 22.18+)|

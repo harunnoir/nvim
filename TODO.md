@@ -11,10 +11,11 @@
 - [x] Shell, Solidity (Foundry), security scanners and opencode (for 99) installers; fugit2 with libgit2 in the tools folder.
 - [x] Fast surround (mini.surround, visual `gs`), 99 with model picker and login helper.
 - [x] Pinned Neovim, `sh/check.sh`, CI workflow, and the loader skips duplicate plugins.
+- [x] Removed dead plugin files, pruned stale lockfile entries, and fixed the `<leader>pd` key collision.
+- [x] Run `stylua .` once and commit; `sh/check.sh` now checks formatting.
 
 ## Next
 
-- [ ] Run `stylua .` once and commit; until then `sh/check.sh` (and CI) fail on formatting.
 - [ ] Confirm the GitHub workflow passes on the first push (it was written without being run).
 - [ ] Tests for the loader as a script in the repo: flat, grouped, mixed, duplicate and malformed specs.
 - [ ] Debugging with `nvim-dap` (codelldb for C/C++/Rust, delve for Go), only when needed.
@@ -22,8 +23,6 @@
 - [ ] Show formatter and linter problems without interrupting typing.
 - [ ] Try `punchlist.nvim` for a while; delete `lua/plugins/punchlist.lua` if it stays unused.
 - [ ] Decide whether `beancount.nvim` stays.
-- [ ] Let install.sh script install lastest stable nvim always
-- [ ] Let installation install zk for taking notes
+- [ ] Keep `NVIM_TESTED` in sync with the Neovim release you actually use.
+- [ ] Let installation install zk for taking notes.
 - [ ] Build a better way of installing tools, like python goes to a dir and you choose where it goes for others, since i might want to use python later but have no ability of internet, so i'll need to have tools in my session instead of goinfre.
-- [ ] Known how to select a block of code (treesitter)
-- [ ] Add harpoon plugin

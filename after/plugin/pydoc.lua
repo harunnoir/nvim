@@ -61,10 +61,11 @@ end, {
 })
 
 -- Keymaps
-vim.keymap.set('n', '<leader>pd', function()
+-- <leader>pd is uv.nvim's "remove package"; pydoc lives on <leader>ph.
+vim.keymap.set('n', '<leader>ph', function()
     pydoc(vim.fn.expand('<cword>'))
 end, { desc = 'Python documentation' })
 
-vim.keymap.set('n', '<leader>pD', function()
+vim.keymap.set('n', '<leader>pH', function()
     pydoc(vim.fn.expand('<cword>'), true)
 end, { desc = 'Python documentation (vertical)' })

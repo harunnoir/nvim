@@ -70,11 +70,18 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 
 | Key | Mode | Does | Defined in |
 |---|---|---|---|
-| `<leader>pd` | n | Python documentation | `after/plugin/pydoc.lua` |
-| `<leader>pD` | n | Python documentation (vertical) | `after/plugin/pydoc.lua` |
-| `<leader>pd` | n | Python documentation | `after/plugin/pydoc.lua` |
-| `<leader>pD` | n | Python documentation (vertical) | `after/plugin/pydoc.lua` |
-| `<leader>p…` | n | uv commands: run file/selection/function, venv, init, add, remove, sync | `lua/plugins/uv.lua` |
+| `<leader>p` | n/x | uv command menu | `lua/plugins/uv.lua` |
+| `<leader>pr` | n | uv: run the current file | `lua/plugins/uv.lua` |
+| `<leader>ps` | x | uv: run the selection | `lua/plugins/uv.lua` |
+| `<leader>pf` | n | uv: run a function | `lua/plugins/uv.lua` |
+| `<leader>pe` | n | uv: choose a virtual environment | `lua/plugins/uv.lua` |
+| `<leader>pi` | n | uv: initialise a project | `lua/plugins/uv.lua` |
+| `<leader>pa` | n | uv: add a package | `lua/plugins/uv.lua` |
+| `<leader>pd` | n | uv: remove a package | `lua/plugins/uv.lua` |
+| `<leader>pc` | n | uv: sync packages | `lua/plugins/uv.lua` |
+| `<leader>pC` | n | uv: sync all extras, groups and packages | `lua/plugins/uv.lua` |
+| `<leader>ph` | n | Python documentation | `after/plugin/pydoc.lua` |
+| `<leader>pH` | n | Python documentation (vertical) | `after/plugin/pydoc.lua` |
 
 ## `<leader>q` Problems
 
@@ -136,7 +143,6 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 
 | Key | Mode | Does | Defined in |
 |---|---|---|---|
-| `<leader>z` | n | Toggle Zen Mode | `after/plugin/zen.lua` |
 | `<leader>z` | n | Toggle Zen mode | `after/plugin/zen.lua` |
 
 ## `<leader>4` 42 school
@@ -164,8 +170,8 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 | Key | Mode | Does | Defined in |
 |---|---|---|---|
 | `<CR>` | n | Toggle checkbox | `after/ftplugin/notes.lua` |
-| `q` | n |  | `after/plugin/pydoc.lua` |
-| `K` | n |  | `after/plugin/pydoc.lua` |
+| `q` | n | Close the Python documentation window | `after/plugin/pydoc.lua` |
+| `K` | n | Python documentation for the word under the cursor | `after/plugin/pydoc.lua` |
 | `q` | n | Close window | `lua/config/autocmds.lua` |
 | `<Space>` | n/x | Leader | `lua/config/keymaps.lua` |
 | `<Esc>` | n | Clear search highlight | `lua/config/keymaps.lua` |
