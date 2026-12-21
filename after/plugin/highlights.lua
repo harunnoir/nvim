@@ -76,6 +76,11 @@ local function gruvbox_material()
         api.nvim_set_hl(0, group, { link = 'Orange' })
     end
 
+    -- Keep modules/namespaces quiet so yellow italic is reserved for types.
+    for _, group in ipairs({ '@module', '@module.builtin', '@namespace' }) do
+        api.nvim_set_hl(0, group, { link = 'Fg' })
+    end
+
     -- Tree-sitter keywords use gruvbox-material's normal white/foreground.
     for _, group in ipairs({
         '@keyword',
@@ -93,6 +98,19 @@ local function gruvbox_material()
         '@keyword.repeat',
         '@keyword.return',
         '@keyword.type',
+    }) do
+        api.nvim_set_hl(0, group, { link = 'Fg' })
+    end
+
+    -- Legacy syntax fallback: match the tree-sitter keyword/operator look.
+    for _, group in ipairs({
+        'Keyword',
+        'Statement',
+        'Conditional',
+        'Repeat',
+        'Exception',
+        'Include',
+        'Operator',
     }) do
         api.nvim_set_hl(0, group, { link = 'Fg' })
     end
