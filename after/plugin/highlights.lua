@@ -67,8 +67,29 @@ local function gruvbox_material()
     end
 
     -- Tree-sitter: minimal-plus. Keep symbol operators (=, +, ->) in the normal
-    -- text color; keyword operators (and, or, not, in, is) stay orange.
+    -- text color.
     api.nvim_set_hl(0, '@operator', { link = 'Fg' })
+
+    -- Tree-sitter keywords use gruvbox-material's normal white/foreground.
+    for _, group in ipairs({
+        '@keyword',
+        '@keyword.conditional',
+        '@keyword.conditional.ternary',
+        '@keyword.coroutine',
+        '@keyword.debug',
+        '@keyword.directive',
+        '@keyword.directive.define',
+        '@keyword.exception',
+        '@keyword.function',
+        '@keyword.import',
+        '@keyword.modifier',
+        '@keyword.operator',
+        '@keyword.repeat',
+        '@keyword.return',
+        '@keyword.type',
+    }) do
+        api.nvim_set_hl(0, group, { link = 'Fg' })
+    end
 end
 
 local function apply_highlights()
