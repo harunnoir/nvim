@@ -70,6 +70,12 @@ local function gruvbox_material()
     -- text color.
     api.nvim_set_hl(0, '@operator', { link = 'Fg' })
 
+    -- Tree-sitter variables use gruvbox orange; properties and builtins keep
+    -- their own accents.
+    for _, group in ipairs({ '@variable', '@variable.parameter' }) do
+        api.nvim_set_hl(0, group, { link = 'Orange' })
+    end
+
     -- Tree-sitter keywords use gruvbox-material's normal white/foreground.
     for _, group in ipairs({
         '@keyword',
