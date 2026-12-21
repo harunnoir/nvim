@@ -65,6 +65,10 @@ local function gruvbox_material()
     for group, settings in pairs(markdown) do
         api.nvim_set_hl(0, group, settings)
     end
+
+    -- Tree-sitter: minimal-plus. Keep symbol operators (=, +, ->) in the normal
+    -- text color; keyword operators (and, or, not, in, is) stay orange.
+    api.nvim_set_hl(0, '@operator', { link = 'Fg' })
 end
 
 local function apply_highlights()
