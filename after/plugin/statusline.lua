@@ -9,7 +9,7 @@
 local icons = {
     readonly = '\u{f06e}', -- eye
     modified = '\u{f111}', -- dot
-    branch = '\u{e0a0}',
+    branch = '\u{e725}', -- nf-dev-git_branch
     error = '\u{f057}',
     warn = '\u{f071}',
     record = '\u{f111}',
