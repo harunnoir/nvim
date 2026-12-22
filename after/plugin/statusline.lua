@@ -2,7 +2,7 @@
 -- must react to; everything else you look up when you want it (:Tools).
 --
 --   file name  [unsaved dot]  [eye: not editable]  [git, only if changed]
---                                          [macro recording]  [errors/warnings]
+--                  [lsp servers]  [macro recording]  [errors/warnings]
 --
 -- Lives in after/plugin/. Needs a Nerd Font for the icons.
 
@@ -57,6 +57,18 @@ local function git()
     return '   %#StatusLine#' .. head .. table.concat(parts, ' ') .. '%#StatusLine#'
 end
 
+-- Empty unless a language server is attached to this buffer.
+local function lsp()
+    local names = {}
+    for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+        names[#names + 1] = client.name
+    end
+    if #names == 0 then
+        return ''
+    end
+    return '%#StatusLsp#lsp: ' .. escape(table.concat(names, ', ')) .. '%#StatusLine#   '
+end
+
 local function recording()
     local reg = vim.fn.reg_recording()
     if reg == '' then
@@ -81,7 +93,7 @@ end
 
 local function statusline()
     -- %< truncates here when narrow; %= pushes the right-hand parts over.
-    return '%#StatusLine#' .. file() .. git() .. '%<%=' .. recording() .. problems()
+    return '%#StatusLine#' .. file() .. git() .. '%<%=' .. lsp() .. recording() .. problems()
 end
 
 local function set_colors()
@@ -99,6 +111,7 @@ local function set_colors()
     color('StatusGitDelete', 'Removed')
     color('StatusError', 'DiagnosticError')
     color('StatusWarn', 'DiagnosticWarn')
+    color('StatusLsp', 'DiagnosticInfo')
     color('StatusModified', 'DiagnosticWarn')
     color('StatusRecord', 'DiagnosticError')
 end
@@ -122,7 +135,7 @@ vim.api.nvim_create_autocmd('User', {
     pattern = 'GitSignsUpdate',
     callback = redraw,
 })
-vim.api.nvim_create_autocmd({ 'DiagnosticChanged', 'RecordingEnter', 'RecordingLeave' }, {
+vim.api.nvim_create_autocmd({ 'DiagnosticChanged', 'RecordingEnter', 'RecordingLeave', 'LspAttach', 'LspDetach' }, {
     group = group,
     callback = redraw,
 })

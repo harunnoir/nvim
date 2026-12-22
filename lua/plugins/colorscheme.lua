@@ -1,18 +1,40 @@
--- Colorscheme: upstream sainnhe/gruvbox-material, configured through its
--- documented vim.g variables.
+-- Colorscheme: grvmt, a small gruvbox-material-derived theme.
 return {
-    'sainnhe/gruvbox-material',
+    'harunnoir/grvmt',
+    lazy = false,
+    priority = 1000,
     config = function()
-        vim.g.gruvbox_material_background = 'soft'
-        vim.g.gruvbox_material_foreground = 'material'
-        vim.g.gruvbox_material_enable_italic = 1
-        vim.g.gruvbox_material_ui_contrast = 'low'
-        vim.g.gruvbox_material_float_style = 'dim'
-        vim.g.gruvbox_material_show_eob = 1
-        vim.g.gruvbox_material_diagnostic_text_highlight = 1
-        vim.g.gruvbox_material_diagnostic_virtual_text = 'colored'
-        vim.g.gruvbox_material_better_performance = 1
+        require('grvmt').setup({
+            contrast = 'soft',
 
-        vim.cmd.colorscheme('gruvbox-material')
+            on_highlights = function(hl, c)
+                hl['@function.macro.bang'] = { fg = c.yellow }
+                hl['@string.interpolation'] = { fg = c.aqua }
+
+                -- types
+                for _, group in ipairs({
+                    'Type',
+                    'Structure',
+                    'Typedef',
+                    '@type.builtin',
+                    '@lsp.type.builtinType',
+                }) do
+                    hl[group] = { fg = c.aqua, italic = true }
+                end
+
+                -- blue: function definitions only
+                hl['@function'] = { fg = c.blue }
+                hl['@function.method'] = { fg = c.blue }
+                hl['@function.call'] = { fg = c.fg }
+                hl['@function.method.call'] = { fg = c.fg }
+                hl['@lsp.type.function'] = {}
+                hl['@lsp.type.method'] = {}
+
+                -- quieter self / cls
+                hl['@variable.builtin'] = { fg = c.fg, italic = true }
+                hl['@lsp.type.selfParameter'] = { link = '@variable.builtin' }
+            end,
+        })
+        vim.cmd.colorscheme('grvmt')
     end,
 }

@@ -41,6 +41,8 @@ return {
             scope = { enabled = true },
             words = { enabled = true },
             scratch = { enabled = true },
+            -- Math is rendered as Unicode text by render-markdown.nvim.
+            image = { enabled = true, math = { enabled = false } },
             explorer = {
                 enabled = false,
                 replace_netrw = false,

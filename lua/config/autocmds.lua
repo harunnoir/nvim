@@ -8,14 +8,14 @@ end
 -- Show which text was yanked.
 vim.api.nvim_create_autocmd('TextYankPost', {
     callback = function()
-        vim.hl.on_yank({ higroup = 'Visual', timeout = 150 })
+        vim.hl.hl_op({ higroup = 'Visual', timeout = 150 })
     end,
 })
 --[[ api.nvim_create_autocmd('TextYankPost', {
     group = group('yank'),
     desc = 'Flash yanked text',
     callback = function()
-        vim.hl.on_yank({ timeout = 150 })
+        vim.hl.hl_op({ timeout = 150 })
     end,
 }) ]]
 
