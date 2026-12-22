@@ -112,6 +112,7 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 | `<leader>ti` | n | Toggle inlay hints | `lua/config/keymaps.lua` |
 | `<leader>tm` | n | Toggle Markdown rendering | `lua/plugins/markdown.lua` |
 | `<leader>tc` | n | Toggle code context | `lua/plugins/treesitter-context.lua` |
+| `<leader>tt` | n | Toggle Twilight dimming | `lua/plugins/focus.lua` |
 
 ## `<leader>u` Undo
 
