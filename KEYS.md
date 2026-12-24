@@ -33,6 +33,18 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 | `<leader>cd` | n | Diagnostics on this line | `lua/config/lsp.lua` |
 | `<leader>ck` | n | Signature help | `lua/config/lsp.lua` |
 
+## `<leader>e` Execute
+
+| Key | Mode | Does | Defined in |
+|---|---|---|---|
+| `<leader>er` | n | Run code (filetype or project) | `lua/plugins/code_runner.lua` |
+| `<leader>ef` | n | Run current file | `lua/plugins/code_runner.lua` |
+| `<leader>ep` | n | Run project | `lua/plugins/code_runner.lua` |
+| `<leader>ec` | n | Close code runner | `lua/plugins/code_runner.lua` |
+| `<leader>es` | n/x | Run snippet (sniprun) | `lua/plugins/sniprun.lua` |
+| `<leader>el` | n | Toggle live snippet mode | `lua/plugins/sniprun.lua` |
+| `<leader>ei` | n | Sniprun info | `lua/plugins/sniprun.lua` |
+
 ## `<leader>f` Find and files
 
 | Key | Mode | Does | Defined in |
@@ -65,6 +77,15 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 | `<leader>gl` | n | Git log | `lua/plugins/picker.lua` |
 | `<leader>gs` | n | Git status | `lua/plugins/picker.lua` |
 | `<leader>gb` | n | Git branches | `lua/plugins/picker.lua` |
+
+## `<leader>o` Overseer
+
+| Key | Mode | Does | Defined in |
+|---|---|---|---|
+| `<leader>ot` | n | Toggle task list | `lua/plugins/overseer.lua` |
+| `<leader>or` | n | Run task | `lua/plugins/overseer.lua` |
+| `<leader>oa` | n | Task action | `lua/plugins/overseer.lua` |
+| `<leader>os` | n | Run shell command as task | `lua/plugins/overseer.lua` |
 
 ## `<leader>p` Python
 
@@ -195,13 +216,16 @@ Compiled by reading the keymaps in the source, so a new key may be missing here;
 | `<Tab>` | n | Toggle fold | `lua/config/keymaps.lua` |
 | `<C-\\>` | n/t | Toggle terminal | `lua/config/terminal.lua` |
 | `-` | n | Open the parent directory | `lua/plugins/files.lua` |
-| `s` | n/x/o | Flash jump | `lua/plugins/flash.lua` |
-| `S` | n/x/o | Flash syntax node | `lua/plugins/flash.lua` |
+| `gs` | n/x/o | Flash jump | `lua/plugins/flash.lua` |
+| `gS` | n/x/o | Flash syntax node | `lua/plugins/flash.lua` |
 | `r` | o | Flash remote | `lua/plugins/flash.lua` |
 | `]h` | n | Next hunk | `lua/plugins/git.lua` |
 | `[h` | n | Previous hunk | `lua/plugins/git.lua` |
-| `yss` | n | Surround the line | `lua/plugins/mini.lua` |
-| `gs` | x | Surround selection | `lua/plugins/mini.lua` |
+| `sa` | n/x | Add surrounding | `lua/plugins/mini.lua` |
+| `sd` | n | Delete surrounding | `lua/plugins/mini.lua` |
+| `sr` | n | Replace surrounding | `lua/plugins/mini.lua` |
+| `sf` / `sF` | n/x/o | Find surrounding (right / left) | `lua/plugins/mini.lua` |
+| `sh` | n | Highlight surrounding | `lua/plugins/mini.lua` |
 | `<C-h>` | n | Focus left | `lua/plugins/tmux.lua` |
 | `<C-j>` | n | Focus down | `lua/plugins/tmux.lua` |
 | `<C-k>` | n | Focus up | `lua/plugins/tmux.lua` |

@@ -8,32 +8,11 @@ return {
 
         require('mini.pairs').setup()
 
-        -- Surround, with vim-surround's keys because flash.lua owns `s`:
-        --   ysiw"   wrap the word        yss)   wrap the line      ds"   delete the quotes
-        --   cs"'    change " to '         viw gs"   wrap a selection (Visual mode)
-        require('mini.surround').setup({
-            mappings = {
-                add = 'ys',
-                delete = 'ds',
-                replace = 'cs',
-                find = 'gsf',
-                find_left = 'gsF',
-                highlight = 'gsh',
-                suffix_last = 'l',
-                suffix_next = 'n',
-            },
-            search_method = 'cover_or_next',
-        })
-        vim.keymap.set('n', 'yss', 'ys_', { remap = true, desc = 'Surround the line' })
-
-        -- `add` is mapped in Visual mode too, and there `y` is the yank key: with `ys` mapped,
-        -- Neovim waited out 'timeoutlen' after every visual `y` to see whether an `s` followed.
-        -- That was the lag. Remove it and use `gs` for Visual mode instead (flash owns `S`).
-        pcall(vim.keymap.del, 'x', 'ys')
-        vim.keymap.set('x', 'gs', [[:<C-u>lua MiniSurround.add('visual')<CR>]], {
-            silent = true,
-            desc = 'Surround selection',
-        })
+        -- Surround, with mini.surround's own keys:
+        --   saiw"   wrap the word        sa_)   wrap the line       sd"   delete the quotes
+        --   sr"'    change " to '         viw sa"   wrap a selection (Visual mode)
+        -- `sa` takes any motion or textobject, then the character to wrap with.
+        require('mini.surround').setup({ search_method = 'cover_or_next' })
 
         -- File and LSP-kind glyphs for oil, snacks and completion.
         local icons = require('mini.icons')
@@ -41,13 +20,15 @@ return {
         icons.mock_nvim_web_devicons()
         icons.tweak_lsp_kind()
 
-        -- Pause after <leader> (or g, z, [, ]) and see the keys that follow.
+        -- Pause after <leader> (or g, z, s, [, ]) and see the keys that follow.
         local clue = require('mini.clue')
         clue.setup({
             triggers = {
                 { mode = 'n', keys = '<Leader>' },
                 { mode = 'x', keys = '<Leader>' },
                 { mode = 'n', keys = 'g' },
+                { mode = 'n', keys = 's' },
+                { mode = 'x', keys = 's' },
                 { mode = 'n', keys = 'z' },
                 { mode = 'n', keys = '[' },
                 { mode = 'n', keys = ']' },
@@ -59,8 +40,10 @@ return {
                 { mode = 'n', keys = '<Leader>a', desc = '+whole buffer' },
                 { mode = 'n', keys = '<Leader>b', desc = '+buffers' },
                 { mode = 'n', keys = '<Leader>c', desc = '+code' },
+                { mode = 'n', keys = '<Leader>e', desc = '+execute' },
                 { mode = 'n', keys = '<Leader>f', desc = '+find/files' },
                 { mode = 'n', keys = '<Leader>g', desc = '+git' },
+                { mode = 'n', keys = '<Leader>o', desc = '+overseer' },
                 { mode = 'n', keys = '<Leader>p', desc = '+python (uv)' },
                 { mode = 'n', keys = '<Leader>q', desc = '+problems' },
                 { mode = 'n', keys = '<Leader>t', desc = '+toggles' },

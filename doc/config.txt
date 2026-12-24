@@ -32,7 +32,7 @@ KEYS                                                              *config-keys*
 
   <leader>cf    format the buffer        <leader>s     save
   <leader>r     run selection or buffer  <leader>9s    99: search the project
-  <leader>gf    Fugit2 git UI            gs (visual)   surround the selection
+  <leader>gf    Fugit2 git UI            sa" (visual)  surround the selection
 
   `<leader>fk` lists every key; KEYS.md in the config folder has them by group.
 

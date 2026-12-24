@@ -183,16 +183,35 @@ A project's own `.clang-format` or `biome.json` always overrides the defaults he
 - **99** (`<leader>9`): `sh/lang/ai.sh` installs `opencode`, then `:AiLogin` signs in (pick GitHub Copilot).
   The first `<leader>9s` asks which model to use; `:AiModel` changes it later. `s` search, `v` (visual)
   rewrites the selection, `o` open, `x` stop, `l` logs. 99 writes into `tmp/`, which is ignored globally.
-- **Surround** (mini.surround): `ysiw"` wraps a word, `yss)` the line, `ds"` deletes the quotes,
-  `cs"'` changes them. In visual mode use `gs"`. `ys` is not mapped in visual mode on purpose: it used
-  to make every visual `y` (yank) wait for a second key.
+- **Surround** (mini.surround): `saiw"` wraps a word, `sa_)` the line, `sd"` deletes the quotes,
+  `sr"'` changes them, and in visual mode `sa"` wraps the selection. `sa` takes any motion or
+  textobject. `s` is the surround prefix, so flash jump moved to `gs` (`gS` picks a syntax node).
+
+## Run code, snippets and tasks
+
+- **code_runner** (`<leader>e`): `<leader>er` runs the file in a floating terminal, or the detected
+  project when there is one; `<leader>ef` runs the current file, `<leader>ep` the project (Make,
+  Cargo, npm, go.mod, ...), and `<leader>ec` closes the runner. It knows the same languages as
+  `<leader>r`. The one-key `<leader>r` still runs the selection or buffer.
+- **sniprun** (`<leader>e`): `<leader>es` runs the current line, or the selection in visual mode,
+  and shows the output as virtual text, no terminal. `<leader>el` toggles live mode (runs the line
+  again as you type), `<leader>ei` shows the interpreters. It needs its Rust binary once; the
+  plugin's installer downloads it:
+  `sh ~/.local/share/nvim/site/pack/core/opt/sniprun/install.sh`. Until then `<leader>es` warns
+  instead of failing.
+- **overseer** (`<leader>o`): `<leader>ot` toggles the task list, `<leader>or` runs a task from a
+  template (Make, Cargo, npm, VS Code tasks, ...), `<leader>oa` picks a task action, `<leader>os`
+  runs a shell command as a task. Tasks keep running and keep their output in the list; nothing
+  runs on its own.
 
 ## Keys
 
 `<Space>` is the leader; pause after it for the list. Groups: `a` whole buffer,
-`b` buffers, `c` code, `f` find, `g` git, `p` python (uv), `q` problems, `r` run (selection or
-buffer), `s` save (`<C-s>` saves too, in any mode), `t` toggles, `w` windows, `x` terminal, `4` 42 school, `9` AI (99), `u` undo. `<leader>ta` switches diagnostics and
-completion off and on together; `<leader>ti` shows inferred types inline. Every key is listed in `KEYS.md`. Neovim's own LSP keys still work (`grn`, `gra`,
+`b` buffers, `c` code, `e` execute, `f` find, `g` git, `o` overseer, `p` python (uv),
+`q` problems, `r` run (selection or buffer), `s` save (`<C-s>` saves too, in any mode),
+`t` toggles, `w` windows, `x` terminal, `4` 42 school, `9` AI (99), `u` undo.
+`<leader>ta` switches diagnostics and completion off and on together; `<leader>ti` shows inferred
+types inline. Every key is listed in `KEYS.md`. Neovim's own LSP keys still work (`grn`, `gra`,
 `grr`, `K`, `gO`).
 
 ## Rules this config follows
